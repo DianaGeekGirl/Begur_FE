@@ -1,0 +1,16 @@
+# Keep the build context small and keep local env files out of the bundle.
+# The Dockerfile supplies the VITE_* values.
+node_modules
+dist
+coverage
+.git
+.husky
+.cursor
+.vscode
+.idea
+.env
+.env.*
+*.local
+*.log
+Dockerfile
+.dockerignore
