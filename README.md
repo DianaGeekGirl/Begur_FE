@@ -31,6 +31,19 @@ Run these from a terminal, in order.
 
 `npm run dev` may create `apps/site/node_modules`. That folder is Vite’s cache, not a second copy of the packages. The root `node_modules` is the one to keep.
 
+## Stop the server
+
+1. When `npm run dev` is running in the foreground, press Ctrl+C in that terminal.
+
+2. When a new `npm run dev` reports that port 5180 is already in use, the previous server is still running. Find its process id and stop it.
+
+   ```bash
+   lsof -nP -iTCP:5180 -sTCP:LISTEN
+   kill <pid>
+   ```
+
+   The process id is the number in the `PID` column. After it exits, start the server again with `npm run dev`.
+
 ## Check the site
 
 1. Install the test browser once.
