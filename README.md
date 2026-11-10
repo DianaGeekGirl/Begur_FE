@@ -88,7 +88,6 @@ Security, logging, dependency injection, object design, and SOLID are applied to
 - Pages do not render raw HTML.
 - Instagram and LinkedIn open with `rel="noopener noreferrer"`.
 - Photo addresses come from `photos.ts`. A visitor cannot supply a background URL.
-- Do not put secrets in `VITE_` variables. Copy `.env.example` to `.env` only when an app needs public `VITE_` settings. Both files are read from the repo root.
 
 ### Logging
 
@@ -111,7 +110,13 @@ tsconfig.json        TypeScript project references
 Dockerfile           builds the workspaces, nginx serves the static files
 ```
 
-The site is the private package `@begur/site`. It imports shared UI from `@begur/ui`. Root scripts run the same script in every workspace that defines it: `dev`, `build`, `typecheck`, `lint`, `test`, `test:run`, `preview`.
+The site is the private package `@begur/site`. It has its own source, page, and Vite config:
+
+- `apps/site/src`
+- `apps/site/index.html`
+- `apps/site/vite.config.ts`
+
+It imports shared UI from `@begur/ui`. Root scripts run the same script in every workspace that defines it: `dev`, `build`, `typecheck`, `lint`, `test`, `test:run`, `preview`.
 
 ## Docker
 
