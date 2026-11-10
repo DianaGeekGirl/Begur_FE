@@ -1,0 +1,29 @@
+---
+description: GDS surfaces — no decorative card borders or layout dividers; spacing and background hierarchy only
+alwaysApply: true
+---
+
+# Surfaces and separators (non‑negotiable)
+
+Generic contract: `.cursor/rules/gds/42-gds-actions-surfaces.mdc`. Applies to **all** UI work in this repo. **Do not skip or override** these rules for convenience.
+
+## Card, panel, and section chrome
+
+- **Forbidden for layout sectioning:** decorative **borders** on wrappers whose job is only grouping — including **`GdsPaper variant="outlined"`**, **`GdsCard`** used as a generic bordered panel, or **`border` / `outline` / `boxShadow`** on containers to “frame” static content.
+- **Required instead:** **surface hierarchy** — typically **`GdsPaper elevation={0}`** with **`bgcolor`** from the theme (`background.paper`, `grey.50`, `action.hover`, etc.) and **`GdsStack` spacing** or **grid `gap` / `spacing`** between sections.
+- **Shadows:** use on **floating overlays** (dialogs, menus, drawers, popovers), **not** as default chrome for static page panels.
+
+## Dividers and horizontal rules
+
+- **Forbidden:** **`GdsDivider`**, **`<hr>`**, or horizontal rules used to **separate whitespace**, **pad layout**, or decorate **under headings** / between arbitrary blocks.
+- **Required instead:** **theme spacing** only (`theme.spacing`, `GdsStack` `spacing`, grid gaps).
+
+## Exceptions (narrow)
+
+- **Not decorative:** table cell borders, input borders, **focus-visible** outlines, dividers **specified inside** a component’s design where they carry semantic structure (e.g. dense list separators) — **not** ad hoc page layout.
+
+## Self-check
+
+If a change adds **`variant="outlined"`** on **`GdsPaper`/`GdsCard`** for a page section, or **`GdsDivider`** between sections, **stop** and replace with **surface + spacing** unless it matches an exception above.
+
+Full context: `design-system/README.md` (Surfaces / Dividers under “Rules assistants should enforce”).

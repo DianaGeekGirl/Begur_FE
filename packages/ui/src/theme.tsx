@@ -1,19 +1,13 @@
 import type { ReactNode } from 'react'
-import { CssBaseline, ThemeProvider, createTheme } from '@mui/material'
+import { CssBaseline } from '@granicus/gds-core/CssBaseline'
+import { GDSThemeProvider } from '@granicus/gds-core/GDSThemeProvider'
 
-const theme = createTheme({
-  palette: { mode: 'light' },
-  typography: {
-    fontFamily: 'Roboto, sans-serif',
-  },
-})
-
-/** Shared light theme for Begur apps. */
+/** Shared Granicus light theme. Begur screens compose GDS components inside it. */
 export function AppTheme({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider theme={theme}>
+    <GDSThemeProvider mode="light">
       <CssBaseline />
       {children}
-    </ThemeProvider>
+    </GDSThemeProvider>
   )
 }

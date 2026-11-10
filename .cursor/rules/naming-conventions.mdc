@@ -1,0 +1,43 @@
+---
+description: TypeScript naming conventions for variables, functions, APIs, and React code
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Naming Conventions
+
+## Variables
+
+- Use descriptive `camelCase` names.
+- Name collections with plural nouns: `messages`, `selectedUsers`.
+- Avoid vague names such as `data`, `info`, `item`, or `temp` when the domain meaning is known.
+
+## Booleans and predicates
+
+- Start boolean variables and predicate functions with `is`, `has`, `can`, `should`, `was`, or `are`.
+- Examples: `isNewProject`, `hasPermission`, `canSubmit`, `shouldRetry`.
+
+## Functions
+
+- Use a verb plus a domain noun that describes observable behavior.
+- Examples: `calculateTotal`, `formatMessageDate`, `validateEmail`.
+- Prefer names that express the returned value, such as `getCurrentUser`, over implementation details such as `callUserApi`.
+- Do not add an `Async` suffix solely because a function returns a promise.
+
+## API functions
+
+- Use consistent CRUD and network verbs:
+  - `fetchMessages` for a remote collection.
+  - `getMessage` for one known resource.
+  - `createMessage`, `updateMessage`, and `deleteMessage` for mutations.
+
+## React
+
+- Callback props use `on*`; their implementations use `handle*`: `onSubmit`, `handleSubmit`.
+- Hooks start with `use`.
+- Components, interfaces, and type aliases use `PascalCase`.
+
+## Constants
+
+- Use `UPPER_SNAKE_CASE` only for true module-level constants that do not change.
+- Use ordinary `camelCase` for local `const` bindings.

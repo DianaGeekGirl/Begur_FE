@@ -1,0 +1,31 @@
+---
+description: Typography variants, colour, and heading usage for GDS UI
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Typography (GDS)
+
+Generic contract: `.cursor/rules/gds/40-gds-copy.mdc` for copy-adjacent type rules.
+
+**Canonical:** `design-system/design-tokens/typography.md`
+**AI prompt:** `design-system/content/prompts/typography.prompt.md`
+**Theme:** `GDSThemeProvider` in `src/main.tsx` (`@granicus/gds-core/GDSThemeProvider`) → `theme.typography`, `theme.palette.text`
+
+## Non‑negotiables
+
+1. Use **`GdsTypography`** **`variant`** from the theme — import from `@granicus/gds-core/GdsTypography`. No ad hoc `fontSize` for standard UI.
+2. **Headings h1–h4** → **`color="text.primary"`**. **h4** → theme **medium (500)**.
+3. **h1** — page titles (`PageHeader` only for top-level page title).
+4. **h2** — section titles; modal/drawer titles via **`GdsDialogTitle`** (theme maps dialog titles to **h2**).
+5. **h3 / h4** — default subheader and card/widget roles; may be used elsewhere when **hierarchy** or design needs it.
+6. **body1 on pages** — route page `GdsStack` / `GdsBox` prose → **`color="text.secondary"`**. Inside `@granicus/gds-core` components, follow that component’s typography.
+7. **description** / **caption** / **body2** → **`text.secondary`** unless a component spec says otherwise.
+8. No **`text-transform: uppercase`** outside **`GdsButton`** and **`GdsTab`** — leave the theme's default uppercase on tabs so they read as clickable. No dividers under headings.
+
+## Agent checks
+
+- [ ] Page-level body uses **body1** + **text.secondary**
+- [ ] Did not override typography inside shared components from page code
+- [ ] **GdsDialogTitle** for modals (inherits theme h2 — do not restyle to h6)
+- [ ] Heading variant matches visual hierarchy; **component** set for a11y

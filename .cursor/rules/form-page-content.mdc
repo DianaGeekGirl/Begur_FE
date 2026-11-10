@@ -1,0 +1,28 @@
+---
+description: Form page content — layout, standard fields, labels, hints, one primary Save
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Form page content (GDS)
+
+When building form page body content, state **"This is a form page"**.
+
+Generic contract: `.cursor/rules/gds/30-gds-form.mdc`. Canonical docs: `design-system/patterns/form-page-content.md`, `design-system/patterns/form-navigation.md`, `design-system/components/gds/form/gds-group-card.md`, `design-system/components/gds/form/gds-group.md`, `design-system/components/gds/form/gds-group-field-layout.md`. AI prompt: `design-system/content/prompts/form-page.prompt.md`.
+
+Compose form groups from `@granicus/gds-core` path imports (`GdsStack`, `GdsPaper`, `GdsTextField`, and related `Gds*` entries) per `.cursor/rules/gds.mdc`. `GdsGroup` and `GdsGroupCard` are names in the design-system docs. Use those path imports only when `@granicus/gds-core` exports them. Do not import `@gds/components` or `@mui/material`.
+
+## Non-negotiables
+
+- Sections: `GdsStack spacing={3}` (24px) between group blocks. Never nest a group card inside itself.
+- Columns: default single column; multi-column is one grid block per row, `spacing={4}`, stacking on `xs`.
+- Variant: form-page fields use `standard`. Filters and sign-in/MFA use `outlined`.
+- Builders (exception): multi-step `GdsStepper` wizards composing one object (for example New message / Edit message) use `outlined` throughout, sit on a `grey.100` page background with `common.white` group cards. Single-page settings forms are not builders.
+- Labels: `required` asterisk, no colons. Guidance in `helperText`, not placeholder-only.
+- Primary: one Save in `PageHeader`; Save is not disabled for incomplete forms.
+- Save and navigation: successful Save stays on the form and resets the dirty baseline; Cancel returns without saving; dirty in-app navigation uses the discard dialog. See `design-system/patterns/form-navigation.md`.
+- Validation: one error alert between `PageHeader` and content; blur plus save. Pair with `.cursor/rules/form-validation.mdc`.
+
+## Forbidden
+
+`outlined` on standard form fields (builders excepted), `standard` on builder fields, label colons, multiple contained primaries, `disabled={!isValid}` on Save, layout `GdsDivider` between sections.

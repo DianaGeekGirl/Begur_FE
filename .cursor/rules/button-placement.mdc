@@ -1,0 +1,20 @@
+---
+description: Button/action placement & surface-specific ordering — pair with core-ux-guidance.mdc and design-system/patterns/button-placement.md
+alwaysApply: true
+---
+
+# Button and action placement (UUX/GDS)
+
+Generic contract: `.cursor/rules/gds/42-gds-actions-surfaces.mdc`. Canonical spec: `design-system/patterns/button-placement.md`.
+
+Read the matching surface file before placing actions: `.cursor/rules/buttons/01-pages.md` through `07-toasts-and-snackbars.md`. Label wording lives in `button-copy.md` via `.cursor/rules/copy-guidelines.mdc`.
+
+## Non-negotiables
+
+- Primary is rightmost in each action group.
+- 16px between adjacent buttons in a group (`theme.spacing(2)`); `PageHeader` actions and `GdsDialogActions` use 16px.
+- Dense exceptions stay dense: data-grid toolbar, bulk and row grid actions, and the filter builder (`design-system/patterns/filter-builder.md`, 8px) per `design-system/patterns/datagrid-page-guidelines.md` §5.4. Do not widen them to 16px.
+
+## Agent checks
+
+Confirm placement and spacing against the surface file. Do not contradict `design-system/principles.md`, `core-ux-guidance.mdc`, or `surfaces-and-separators.mdc`.

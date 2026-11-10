@@ -1,0 +1,19 @@
+---
+description: Apply GDS page types, shell ownership, responsive layout, and state coverage when creating or changing a page, route, screen, view, or layout
+alwaysApply: false
+---
+
+# GDS page layout
+
+Read `design-system/templates/layout/page-layouts.md` and the applicable layout foundations.
+
+Classify each page as `dashboard`, `datagrid`, or `form`. If none fits, identify the missing pattern instead of silently inventing a fourth type.
+
+- The app shell owns navigation, breadcrumbs, the page header, and the global footer.
+- Page components own content only; keep global primary actions in the shell-owned header (`src/App.tsx`).
+- Dashboard and form pages scroll with the page.
+- Datagrid pages use the canonical wide- and narrow-viewport scrolling behavior.
+- Use configured breakpoints and grid tokens; reflow without fixed page widths or heights.
+- Implement applicable loading, empty, error, and data states.
+
+Import components from `@granicus/gds-core` path entries per `.cursor/rules/gds.mdc`. Paths in design documents are reference-repository examples, not consumer instructions.

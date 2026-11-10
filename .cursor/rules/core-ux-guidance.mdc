@@ -1,0 +1,36 @@
+---
+description: Root-level UX for agents — GDS-first stack, primary action, focus, layout map, validation & overlays; pair with button-placement for action ordering
+alwaysApply: true
+---
+
+# Core UX guidance (agents)
+
+One primary action per view. Focus order matches visual order. Minimum ~24px hit target.
+
+## Stack
+
+Import one `Gds*` symbol per path from `@granicus/gds-core`. See `.cursor/rules/gds.mdc`.
+
+1. `@granicus/gds-core/<Component>` for components and icons (for example `@granicus/gds-core/GdsButton`, `@granicus/gds-core/AddIcon`).
+2. Theme, color, and spacing from `GDSThemeProvider` in `src/main.tsx`. Do not hard-code hex colors.
+
+Do not import from the `@granicus/gds-core` root barrel, `@mui/material`, `@mui/icons-material`, `@gds/components`, or `@gds/theme`.
+
+Detail: `.cursor/rules/gds/00-gds-core.mdc`, `design-system/components/overview-components.md`.
+
+## Route before reading further
+
+- Page type, shell, scroll: `.cursor/rules/gds/20-gds-page-layout.mdc`, `.cursor/rules/page-layout.mdc`.
+- Action order and spacing: `.cursor/rules/gds/42-gds-actions-surfaces.mdc`, `.cursor/rules/button-placement.mdc` plus the matching `.cursor/rules/buttons/*.md`.
+- Form content and validation: `.cursor/rules/gds/30-gds-form.mdc`.
+- Copy: `.cursor/rules/gds/40-gds-copy.mdc`.
+- Datagrid, dashboard, and navigation cursor rules are not in this repo yet. When that screen is built, follow the matching file under `design-system/` and add `31-gds-datagrid.mdc`, `32-gds-dashboard-charts.mdc`, or `41-gds-navigation.mdc` with it.
+- Full map: `.cursor/rules/design-system.mdc`, `design-system/README.md`.
+
+## Cross-UI defaults (summaries only, specs live elsewhere)
+
+- Page validation alert between `PageHeader` and content; no errors on first paint; blur plus save.
+- Snackbars top-centre, 24px from top.
+- Dialogs keep fixed header and footer with scrolling body.
+- No double drawers.
+- No decorative layout borders or Dividers; surface plus spacing only.

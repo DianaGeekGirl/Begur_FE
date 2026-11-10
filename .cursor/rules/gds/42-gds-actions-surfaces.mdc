@@ -1,0 +1,21 @@
+---
+description: Apply GDS action hierarchy, placement, surfaces, dialogs, drawers, alerts, snackbars, toasts, and feedback behavior
+alwaysApply: false
+---
+
+# GDS actions, surfaces, and feedback
+
+Read `design-system/patterns/button-placement.md`, `design-system/principles.md`, and the relevant retained surface guide under `.cursor/rules/buttons/`.
+
+- Use at most one primary action per visible view or section when one action needs emphasis.
+- Put a page’s global primary action in the shell-owned page header. In-content actions remain contextual.
+- Place the primary action at the documented end of its group; visual order and keyboard order must match.
+- Use 16px between page-level, header, dialog, and drawer buttons unless the host specifies otherwise. Keep grid and filter controls dense.
+- Use background and spacing hierarchy instead of decorative borders, dividers, or static-panel shadows. Preserve semantic borders and focus-visible outlines.
+- Dialogs keep fixed header and footer chrome while only their body scrolls; do not close without explicit user action.
+- Drawer actions follow the body in document order with the documented 48px gap and scroll with long content; do not pin them to the viewport or create nested drawers.
+- Form alerts follow the form rule. Alert actions are minimal and never replace the primary workflow action.
+- Snackbars use the documented top-center placement, mobile top-bar offset, readable duration, and at most one harm-preventing optional action.
+- Feedback is timely, accessible, and non-blocking unless user action is required.
+
+Import components from `@granicus/gds-core` path entries per `.cursor/rules/gds.mdc`. Do not use raw MUI or `@gds/components`, and do not create a wrapper around a `Gds*` component.

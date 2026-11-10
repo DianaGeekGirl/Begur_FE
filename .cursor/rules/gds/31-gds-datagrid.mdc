@@ -1,0 +1,21 @@
+---
+description: Apply the GDS datagrid contract to data grids, tables, lists, index pages, grid hooks, columns, filters, and row actions
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# GDS datagrids
+
+Read `design-system/patterns/datagrid-page-guidelines.md`; it is the canonical specification.
+
+This repo uses `GdsDataGrid` from `@granicus/gds-core/GdsDataGrid`. `@mui/x-data-grid` is installed because that component needs it. Import grid types from `@granicus/gds-core/GdsDataGrid` when it exports them. Do not import `@mui/material` or `@mui/icons-material`.
+
+Required checks:
+
+- Preserve documented region order: header, filters, toolbar, conditional selection feedback, column headers, rows, and pagination.
+- Keep filters and toolbar as separate regions.
+- Follow the canonical locale-aware date, 24-hour time, timezone, relative-time, and numeric formatting rules.
+- Preserve keyboard, focus, selection, sorting, persistence, loading, empty, and error behavior.
+- At wide viewports, the grid body owns scrolling and pagination remains reachable.
+- At narrow viewports, use content height and page scrolling.
+- Keep toolbar and row actions dense; do not inherit page-action spacing.

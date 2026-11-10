@@ -1,0 +1,31 @@
+---
+description: Granicus Design System import and usage rules
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Granicus Design System
+
+Docs: [component overview](https://design.granicuslabs.com/docs/components/overview), [Using GDS](https://design.granicuslabs.com/docs/developing/using-gds).
+
+## Imports
+
+- Import one symbol per path, as a named export:
+
+```tsx
+import { GdsButton } from '@granicus/gds-core/GdsButton'
+```
+
+- Do not import from the `@granicus/gds-core` root barrel.
+- Do not import from `@mui/material` or `@mui/icons-material`. Use the `Gds*` path entry, or an icon path such as `@granicus/gds-core/AddIcon`.
+
+## Composition
+
+- Extend GDS components through props. Do not copy a `Gds*` component into `src/shared` or restyle it with product CSS.
+- Do not hard-code hex colors. Color, type, and spacing come from the theme.
+- Keep the app inside `GDSThemeProvider` and `CssBaseline` (wired in `src/main.tsx`), with Roboto loaded.
+
+## Extra peers
+
+- Do not add `@mui/x-date-pickers`, `dayjs`, or `@mui/x-data-grid` until a screen uses a date picker or data grid.
+- Date pickers also need `GdsLocalizationProvider` inside the theme provider.

@@ -1,0 +1,13 @@
+---
+description: Page layout type (dashboard / datagrid / form) — scroll, content area, shell header ownership
+alwaysApply: true
+---
+
+When starting a new page, state which layout type it is: **"This is a dashboard page"**, **"This is a datagrid page"**, or **"This is a form page"**.
+
+Generic contract: `.cursor/rules/gds/20-gds-page-layout.mdc`. Canonical spec: `design-system/templates/layout/page-layouts.md`. UI routing: `.cursor/rules/design-system.mdc`.
+
+**Non-negotiable:** the page title and actions live in the shell (`src/App.tsx`), not inside page components. `@granicus/gds-core` has no `PageHeader` export.
+
+- Datagrid pages: desktop grid slot fills viewport and only the grid scrolls; below `md` the grid hugs content (`autoHeight`) and `main` scrolls. See `design-system/patterns/datagrid-page-guidelines.md` §12.6 and `.cursor/rules/datagrid-page.mdc`.
+- Form pages: one `GdsAlert` (`@granicus/gds-core/GdsAlert`) between the shell header and content. Content: `design-system/patterns/form-page-content.md`. Validation: `design-system/patterns/form-validation.md`. Save, Cancel, and dirty navigation: `design-system/patterns/form-navigation.md`.

@@ -19,6 +19,11 @@ dist-ssr
 .idea
 .DS_Store
 .screenshots
+.pdf-pages
+.pdf-images
+playwright-report
+test-results
+blob-report
 *.suo
 *.ntvs*
 *.njsproj

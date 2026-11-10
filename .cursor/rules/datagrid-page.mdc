@@ -1,0 +1,30 @@
+---
+description: Datagrid page pattern — layout, behaviour, accessibility, and formatting
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Datagrid Page Pattern
+
+Canonical spec first: `design-system/patterns/datagrid-page-guidelines.md` (sections 1–14 and appendices win over this summary). Generic contract: `.cursor/rules/gds/31-gds-datagrid.mdc`. Layout type: datagrid — see `.cursor/rules/page-layout.mdc` and `design-system/templates/layout/page-layouts.md`.
+
+Use `GdsDataGrid` from `@granicus/gds-core/GdsDataGrid`. Do not import `@mui/material`.
+
+## Regions in order
+
+Page header, filter bar, toolbar, conditional selection feedback, column headers, data rows, pagination. Filter bar and toolbar stay separate sibling rows.
+
+## Non-negotiables
+
+- Scroll: `md` and up the grid body scrolls and pagination stays visible; below `md` the grid uses `autoHeight` and `main` scrolls.
+- Filters: primary filters keep the same count across viewports. Hidden filters stay applied, and the show-filters action includes the active count.
+- Row actions stay visible. Do not reveal them only on hover.
+- The author column stays first. Actions stay at the end and are not resizable.
+- Page size default is 10, with 10, 25, 50, and 100 as the options.
+- Do not wrap `GdsDataGrid` in `GdsPaper`.
+- Distinguish an empty list from a filter that matches nothing.
+- Announce result counts with `aria-live="polite"`.
+
+## Agent checks
+
+Regions in order, filters separate from the toolbar, scroll matches the viewport, empty states distinct.

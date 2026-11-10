@@ -1,0 +1,49 @@
+[data-begur],
+[data-begur] .MuiTypography-root,
+[data-begur] .MuiButton-root,
+[data-begur] .MuiInputBase-root,
+[data-begur] .MuiMenuItem-root,
+[data-begur] .MuiFormLabel-root {
+  font-family: "Avenir Next", Avenir, "Century Gothic", sans-serif;
+}
+
+[data-begur] header .begur-nav,
+[data-begur] header .begur-nav span,
+[data-begur] header #yields-button {
+  font-family: Montserrat, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.1 !important;
+}
+
+[data-begur] h2.begur-manifesto,
+[data-begur] h2.begur-manifesto.MuiTypography-root {
+  font-family: "Philosopher", "Palatino Linotype", Palatino, serif !important;
+  font-weight: 700 !important;
+  color: #a34545;
+}
+
+[data-begur] .begur-manifesto-copy,
+[data-begur] .begur-manifesto-copy.MuiTypography-root,
+[data-begur] .begur-keepers-copy,
+[data-begur] .begur-keepers-copy.MuiTypography-root,
+[data-begur] .begur-section-copy,
+[data-begur] .begur-section-copy.MuiTypography-root {
+  font-family: Montserrat, sans-serif !important;
+  font-weight: 400 !important;
+}
+
+[data-begur] .begur-story-heading,
+[data-begur] .begur-story-heading.MuiTypography-root {
+  font-family: Montserrat, sans-serif !important;
+  font-weight: 700 !important;
+}
+
+[data-begur] h1,
+[data-begur] h2,
+[data-begur] .begur-serif,
+[data-begur] .begur-serif.MuiTypography-root {
+  font-family: "Philosopher", "Palatino Linotype", Palatino, serif !important;
+  font-weight: 400;
+  text-transform: none;
+}

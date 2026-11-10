@@ -3,11 +3,15 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "npm run dev --workspaces --if-present",
+    "dev": "npm run dev -w @begur/site",
+    "test:e2e": "playwright test",
     "build": "npm run build --workspaces --if-present",
-    "lint": "oxlint packages",
+    "lint": "oxlint apps packages",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "preview": "npm run preview --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
@@ -21,7 +25,11 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource/cormorant-garamond": "^5.2.8",
+    "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/philosopher": "^5.3.0",
     "@fontsource/roboto": "^5.3.0",
+    "@granicus/gds-core": "^1.0.0-beta.1",
     "@mui/material": "^7.3.11",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
@@ -30,6 +38,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
+    "@playwright/test": "^1.58.2",
     "@rolldown/plugin-babel": "^0.2.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",

@@ -1,0 +1,19 @@
+---
+description: Route React UI work to the smallest relevant GDS specification
+alwaysApply: false
+---
+
+# GDS UI router
+
+Classify the current UI work before reading detailed guidance:
+
+- Page shell, breakpoints, or responsive layout: `design-system/foundations/layout/`, `design-system/templates/layout/page-layouts.md`, and the page-layout rule.
+- Dashboard or data visualization: `design-system/patterns/chart-widget-guidelines.md`. The dashboard/chart cursor rule is added when an analytics screen exists.
+- Datagrid, table, list, or index: `design-system/patterns/datagrid-page-guidelines.md`. The datagrid cursor rule is added when a screen uses a data grid.
+- Form, settings, or overlay fields: `design-system/patterns/form-page-content.md`, `design-system/patterns/form-validation.md`, and the form rule.
+- Navigation or breadcrumbs: `design-system/components/gds/main-nav/`, `design-system/patterns/navigation/app-shell.make.md`. The navigation cursor rule is added when the app shell and breadcrumbs land.
+- User-facing text: `design-system/content/guidelines/`, `design-system/content/tokens/copy-tokens.json`, and the copy rule.
+- Typography or icons: `design-system/design-tokens/typography.md`, `design-system/design-tokens/icons.md`, and their prompt guidance.
+- Buttons, feedback, dialogs, drawers, or surfaces: `design-system/patterns/button-placement.md` and the actions/surfaces rule.
+
+For standard UI, use theme typography variants rather than ad hoc font sizes. Icons outside buttons use the documented secondary color unless a component pattern overrides it. Read only matching documents. Import mappings are `.cursor/rules/gds.mdc`.

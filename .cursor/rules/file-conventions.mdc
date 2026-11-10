@@ -1,0 +1,46 @@
+---
+description: Kebab-case filenames, barrels, and co-located tests
+alwaysApply: true
+---
+
+# File Conventions
+
+## Naming
+
+- Use **kebab-case** for all filenames: `user-profile.tsx`, `auth-slice.ts`, `axios-instance.ts`.
+- Custom hooks: `use-<name>.ts` (e.g. `use-auth.ts`).
+- Tests: `<name>.test.ts` or `<name>.test.tsx` next to the source file.
+- Types: prefer co-locating types with the module. Cross-feature types go in `src/shared/types/`.
+- Follow `.cursor/rules/naming-conventions.mdc` for variables, functions, APIs, and React symbols.
+
+## Folder layout
+
+```
+src/
+  shared/
+    components/ # Reusable UI used by two or more features
+    hooks/      # Shared React hooks
+    types/      # Cross-feature TypeScript types
+    utils/      # Pure cross-feature helpers
+  slices/       # Redux store + domain slices (feature = sub-folder)
+  pages/        # Route-level screens
+  routes/       # Router definitions
+  lib/          # Infrastructure (axios, sentry, env)
+  test/         # Test setup only
+```
+
+## Shared folder
+
+- Put code in `src/shared/` only after it has at least two real consumers.
+- Keep feature-specific components, hooks, types, and helpers next to that feature.
+- Keep infrastructure (Axios, Sentry, env) in `src/lib/`, not `src/shared/`.
+
+## Barrels
+
+- Export public API from a folder via `index.ts` when the folder is a reusable module (e.g. `shared/components/button/index.ts`).
+- Do not create deep re-export chains that obscure ownership.
+
+## Co-location
+
+- Keep tests next to the code they cover.
+- Keep a feature's slice, API helpers, and tests under `src/slices/<feature>/`.

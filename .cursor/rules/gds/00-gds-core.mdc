@@ -1,0 +1,32 @@
+---
+description: Core Granicus Design System contract for every task
+alwaysApply: true
+---
+
+# GDS core
+
+The Granicus Design System and its source guidance were authored by Manita Johnson.
+This portable packaging is a proposal for her review, not a replacement design system.
+
+## Resolve product context only for GDS UI work
+
+1. This repo has no `gds.config.json` or `component-registry.json`. Do not require them before starting.
+2. Imports already used in the app, and `.cursor/rules/gds.mdc`, are the source of truth.
+3. Do not invent a package, export, import path, component mapping, capability, or variant.
+4. Ask only when a missing or ambiguous mapping would change the requested implementation.
+
+Do not follow the Confluence designer-sandbox setup in an existing product repository: do not create another Cursor profile or app, and do not prompt-install React, Vite, or MUI.
+
+## UI contract
+
+1. Read `design-system/principles.md` for cross-cutting trade-offs, then only the canonical documents relevant to the task.
+2. Import one `Gds*` symbol per path from `@granicus/gds-core`, as specified in `.cursor/rules/gds.mdc`. Do not fall back to `@mui/material`, `@mui/icons-material`, or `@gds/components`.
+3. Import paths inside `design-system/` are reference-repository examples, not instructions for this app.
+4. Reuse existing components and patterns. Do not invent variants, tokens, spacing, page structures, or capabilities.
+5. Use tokens and theme values instead of raw visual constants.
+6. Preserve accessibility, keyboard behavior, visual focus order, responsive reflow, and applicable loading, empty, error, and data states.
+7. Interactive controls need at least a 24-by-24 CSS-pixel target or an equivalent enlarged target area.
+8. If the request conflicts with canonical guidance, name the conflict before implementing an exception.
+
+The product owns branding, navigation data, routes, feature support, and import mappings.
+GDS owns shared behavior, structure, and presentation rules.

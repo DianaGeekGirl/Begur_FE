@@ -1,0 +1,39 @@
+---
+description: GDS user-facing copy — must match design-system/content/guidelines; button-copy, ui-copy-rules, voice-and-tone
+alwaysApply: true
+---
+
+# GDS copy (canonical: `design-system/content/guidelines/`)
+
+Generic contract: `.cursor/rules/gds/40-gds-copy.mdc`. Source of truth is the Markdown below, not this summary. Before adding or changing **any user-facing string** (labels, headings, descriptions, **buttons**, errors, empty states, nav):
+
+1. **`design-system/content/guidelines/ui-copy-rules.md`** — capitalisation, fragments vs sentences, buttons/dialogs, errors
+2. **`design-system/content/guidelines/button-copy.md`** — verb + object, 1–3 words, **examples** (what to use / avoid)
+3. **`design-system/content/guidelines/voice-and-tone.md`** — tone, plain English, avoid list
+4. **`design-system/content/guidelines/copy-implementation.md`** — title case, fragment formatting, shared page-label constants
+5. **`design-system/content/tokens/copy-tokens.json`** — shared constraints (e.g. button `maxWords`, `pageTitle.knownAcronyms`, `pageHeaderDescription`)
+
+If a string is non-trivial or customer-facing, **open those files** and align to the examples there.
+
+**Product and UX principles** (hierarchy, feedback, progressive disclosure, plain language — not a substitute for the files above): **`design-system/principles.md`**.
+
+**Navigation and breadcrumbs** (page routes): labels must **match the page title** (title case). See **`ui-copy-rules.md` → Navigation**. The nav-labels cursor rule is added when the app shell and breadcrumbs land. Do not import shell helpers from another repository.
+
+## Button labels (from `button-copy.md` — non‑negotiable)
+
+- **Structure:** verb + object; **1–3 words**; describe **result / outcome**, not the interface (`ui-copy-rules.md`: “Labels describe **outcome**, not interface”).
+- **Capitalisation:** sentence case in source; proper nouns and acronyms as documented.
+- **Do not use** phrasing that only describes editing the form or “changes” in the abstract when the standard gives a shorter outcome label — e.g. **do not use “Save changes”**; use **“Save”** (see ✅ examples in `button-copy.md`).
+- **Avoid** labels called out negatively in `button-copy.md` (e.g. **“Submit”** in the ❌ examples) unless product copy explicitly overrides with documented wording.
+- **MUI:** theme may uppercase visually; **still write** sentence case in source strings (`button-copy.md` MUI section).
+
+## Other non‑negotiables (summary)
+
+- **Sentence case** by default; title case only where `ui-copy-rules.md` allows (page titles, feature names).
+- **Fragments** without full stops for **page header descriptions** (`PageHeader` `description`), hints, helper text, tooltips, validation; **sentences** with full stops where rules say so for body/microcopy.
+- **No exclamation marks** in UI copy.
+- **Voice:** avoid “successfully”, “success”, heavy “we/our” where `voice-and-tone.md` / `copy-tokens.json` say to avoid.
+
+## Typography
+
+Do not use CSS `text-transform` to force title case on headings or body (except MUI Button theme behaviour); see `design-system/design-tokens/typography.md`.

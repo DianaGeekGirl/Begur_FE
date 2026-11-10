@@ -1,0 +1,27 @@
+---
+description: Use GDS design-system docs under design-system/ when building or changing UI, layout, navigation, or copy (flat src/ layout)
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Design system (`design-system/` in repo)
+
+Before implementing UI, layout, tokens, or strings:
+
+1. Read `design-system/README.md` for the reading order, code mapping, and rule provenance.
+2. **Root agent UX:** `.cursor/rules/core-ux-guidance.mdc` (`alwaysApply: true`).
+3. **Principles:** `design-system/principles.md`.
+4. **Typography:** `design-system/design-tokens/typography.md`, `.cursor/rules/typography.mdc`.
+5. **Icons:** `design-system/design-tokens/icons.md`.
+6. **Layouts:** `design-system/foundations/layout/`.
+7. **Shell:** `design-system/patterns/navigation/app-shell.make.md`.
+8. **Page layout types:** `design-system/templates/layout/page-layouts.md`, `.cursor/rules/page-layout.mdc`.
+9. **Form page content:** `design-system/patterns/form-page-content.md`, `.cursor/rules/form-page-content.mdc`.
+10. **Form validation:** `design-system/patterns/form-validation.md`, `.cursor/rules/form-validation.mdc`.
+11. **Copy:** `design-system/content/guidelines/` + `.cursor/rules/copy-guidelines.mdc`.
+12. **Charts:** `design-system/patterns/chart-widget-guidelines.md`. The chart-widget cursor rule is added when an analytics screen exists.
+13. **Datagrid:** `design-system/patterns/datagrid-page-guidelines.md`. The datagrid cursor rule is added when a screen uses a data grid.
+14. **Surfaces:** `.cursor/rules/surfaces-and-separators.mdc`.
+15. **Buttons / validation / overlays:** `design-system/patterns/button-placement.md`, `.cursor/rules/button-placement.mdc`, `.cursor/rules/buttons/`.
+
+**Implementation stack:** import one `Gds*` symbol per path from `@granicus/gds-core`. Theme, color, and spacing come from `GDSThemeProvider` in `src/main.tsx`. Do not import `@mui/material`, `@mui/icons-material`, `@gds/components`, or `@gds/theme`. See `.cursor/rules/gds.mdc` and `core-ux-guidance.mdc`.

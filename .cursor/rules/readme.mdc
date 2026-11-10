@@ -1,0 +1,34 @@
+---
+description: Cursor rules index — core UX first, then design-system map and specialised rules
+---
+
+You are implementing UI using the Granicus UUX/GDS design system.
+
+Generic routers (thin, product-agnostic): `.cursor/rules/gds/` — `00-gds-core.mdc` (always on), `10-gds-ui-router.mdc`, `20-gds-page-layout.mdc`, `30-gds-form.mdc`, `40-gds-copy.mdc`, `42-gds-actions-surfaces.mdc`.
+
+Datagrid: `.cursor/rules/gds/31-gds-datagrid.mdc` and `.cursor/rules/datagrid-page.mdc`. Not in this repo until the matching screen exists: `32-gds-dashboard-charts.mdc`, `41-gds-navigation.mdc`, `nav-labels.mdc`, `dashboard.defaults.mdc`, `chart-widget.mdc`.
+
+Import mappings: `.cursor/rules/gds.mdc` (`@granicus/gds-core` path imports). This repo has no `gds.config.json` or `component-registry.json`.
+
+**Root agent UX (always on):** `.cursor/rules/core-ux-guidance.mdc`.
+
+**Page layout types (always on):** `.cursor/rules/page-layout.mdc` → `design-system/templates/layout/page-layouts.md`; shell: `src/App.tsx`.
+
+**Form page content:** `.cursor/rules/form-page-content.mdc` → `design-system/patterns/form-page-content.md` plus `design-system/patterns/form-navigation.md`; AI `content/prompts/form-page.prompt.md`.
+
+**Form validation:** `.cursor/rules/form-validation.mdc` → `design-system/patterns/form-validation.md`.
+
+**Typography:** `.cursor/rules/typography.mdc` → `design-system/design-tokens/typography.md`; AI prompt `content/prompts/typography.prompt.md`.
+
+**Why these rules exist:** `design-system/README.md` — section *Where implementation rules come from*; `design-system/principles.md`.
+
+**Doc map and reading order (human front door):** `design-system/README.md`
+**UI routing:** `.cursor/rules/design-system.mdc`
+
+**Validation, snackbars, modals, drawers** (cross-UI): `.cursor/rules/gds/42-gds-actions-surfaces.mdc` plus `.cursor/rules/buttons/`. **Button placement** (ordering, 16px groups): `design-system/patterns/button-placement.md` + `.cursor/rules/button-placement.mdc` + the matching `.cursor/rules/buttons/*.md` file.
+
+**Label wording** (not placement): `design-system/content/guidelines/button-copy.md`, `ui-copy-rules.md` — `.cursor/rules/copy-guidelines.mdc` (`alwaysApply: true`).
+
+**Surfaces / no layout dividers:** `.cursor/rules/surfaces-and-separators.mdc` (`alwaysApply: true`).
+
+**Oyez extensions kept with these docs:** `design-system/patterns/form-navigation.md`, `design-system/patterns/filter-builder.md`, `design-system/patterns/autocomplete-filter.md`, `design-system/design-tokens/links.md`.

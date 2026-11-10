@@ -1,0 +1,33 @@
+---
+description: Accessibility requirements for UI work
+globs: "**/*.{tsx,jsx}"
+alwaysApply: false
+---
+
+# Accessibility
+
+## Semantic HTML first
+
+- Use native elements (`button`, `a`, `input`, `label`, `nav`, `main`, `h1`–`h6`) before ARIA.
+- Prefer a native `<button>` over `div` + `role="button"`.
+
+## ARIA
+
+- Add ARIA only when no semantic HTML element conveys the meaning.
+- Keep `aria-*` attributes accurate and in sync with visible state.
+
+## Keyboard
+
+- Every interactive control must be reachable and operable via keyboard.
+- Do not trap focus except in intentional modals/dialogs with a clear escape path.
+- Visible focus styles must not be removed without an equivalent replacement.
+
+## Images and media
+
+- Informative images require meaningful `alt` text.
+- Decorative images use `alt=""` and `aria-hidden="true"` when appropriate.
+
+## Testing
+
+- Include an axe accessibility assertion for new interactive components:
+  `expect(await axe(container)).toHaveNoViolations()`.

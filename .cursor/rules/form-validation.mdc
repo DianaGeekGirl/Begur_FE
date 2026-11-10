@@ -1,0 +1,53 @@
+---
+description: Form validation — blur + save, page alert slot, overlay rules, no disabled Save for incomplete forms
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Form validation (GDS)
+
+Generic contract: `.cursor/rules/gds/30-gds-form.mdc`. Canonical docs below.
+
+**Prompt contract:** when building or editing a form, state **"This is a form page"** (or dialog/drawer form).
+
+**Canonical docs:** `design-system/patterns/form-validation.md`, `design-system/patterns/form-page-content.md`, `design-system/patterns/form-navigation.md`, `design-system/content/guidelines/validation-messages.md`.
+
+**Code:** follow the behavior below with `GdsAlert` (`@granicus/gds-core/GdsAlert`) and `GdsTextField` (`@granicus/gds-core/GdsTextField`). `FormPageValidationAlert` and `useGdsFormValidation` are design-system names. Use those path imports only when `@granicus/gds-core` exports them. Do not import `@gds/components` or `@mui/material`.
+
+## Non‑negotiables
+
+1. **Initial state** — no inline errors and no page alert on first paint.
+2. **Blur** — validate each field on `onBlur`; show inline `error` + `helperText` only after the user has left the field (or after Save/Apply).
+3. **Save / Apply** — validate all fields on the primary action; inline errors on every invalid field; page alert when the surface uses one.
+4. **Form pages** — one error alert between `PageHeader` and all content stacks; show the page error only after submit; full width.
+5. **Overlays** — **single field:** no page alert, inline errors only; focus via `GdsDialog` `TransitionProps.onEntered` + `inputRef` (not `autoFocus`). **Two or more fields:** alert at top of body, page error only after submit.
+6. **Page alert** — `GdsAlert severity="error"` standard variant; enter with **`GdsGrow`** and unmount when hidden. Copy from `design-system/content/guidelines/validation-messages.md`.
+7. **Save button** — never `disabled={!isValid}` / `disabled={!trim}`; allowed: `disabled={isSubmitting}` only.
+8. **Successful save** — persist, clear the page error, reset the dirty baseline, show outcome feedback, and remain on the form. Navigation after save is user-controlled; see **`form-navigation.md`**.
+
+## Surface options
+
+| Option | Form page | Single-field overlay | Multi-field overlay |
+|--------|-----------|----------------------|---------------------|
+| Page error only after submit | yes | — | yes |
+| Suppress page alert | no | yes | no |
+| Validate on blur | yes | yes | yes |
+
+## Forbidden
+
+- Errors on first load
+- `autoFocus` on dialog fields with blur validation (use `onEntered` + `inputRef`)
+- Disabled primary Save/Apply until required fields are filled
+- Page alert in a grid column or section stack (form pages)
+- Page alert on single-field overlays
+- `GdsAlert variant="outlined"` or `variant="filled"` for validation summary
+- One-off error strings when `validation-messages.md` has a template
+
+## Agent checks
+
+- [ ] No errors until blur or Save/Apply
+- [ ] Field binding, validate-all, and clear-page-error match the surface type
+- [ ] Alert placement matches form page vs multi-field overlay rules
+- [ ] Messages from `validation-messages.md`
+- [ ] Primary save action enabled (except submitting)
+- [ ] Successful save resets the dirty baseline without redirecting

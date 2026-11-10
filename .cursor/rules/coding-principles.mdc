@@ -1,0 +1,38 @@
+---
+description: Core coding principles — KISS, DRY, YAGNI
+alwaysApply: true
+---
+
+# Coding Principles
+
+## KISS (Keep It Simple, Stupid)
+
+- Prefer the simplest solution that correctly solves the current problem.
+- Avoid clever abstractions, deep inheritance, or indirection unless complexity is justified.
+- Prefer readable, explicit code over terse or overly generic helpers.
+
+## DRY (Don't Repeat Yourself)
+
+- Extract shared logic only after the same pattern appears in at least two real call sites.
+- Prefer `src/shared/` for pure helpers, hooks, and components reused by at least two features.
+- Do not copy-paste business rules across slices or pages.
+
+## YAGNI (You Aren't Gonna Need It)
+
+- Do not add features, wrappers, config knobs, or speculative abstractions "for later".
+- Do not add `memo` / `useCallback` / `useMemo` unless profiling shows a need (React Compiler is enabled).
+- Do not create empty layers (repositories, factories, managers) without a concrete use case.
+- Do not add libraries until a real call site needs them.
+- Validate a small set of env vars with a plain check. Add Zod when validating forms, API responses, or larger schemas.
+- Add DOMPurify only when rendering untrusted HTML. Never use `dangerouslySetInnerHTML` without sanitizing first.
+
+## Single responsibility
+
+- One file / module should do one job.
+- Keep Redux slices focused on one domain concern.
+- Keep page components thin; push domain logic into slices, hooks, or utils.
+
+## Composition over inheritance
+
+- Prefer composing components and hooks.
+- Never introduce class-based React components.

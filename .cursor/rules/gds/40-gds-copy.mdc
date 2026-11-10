@@ -1,0 +1,25 @@
+---
+description: Apply GDS copy standards when adding or changing labels, titles, descriptions, buttons, navigation text, errors, empty states, or other user-facing strings
+alwaysApply: false
+---
+
+# GDS copy
+
+Read:
+
+- `design-system/content/tokens/copy-tokens.json`
+- `design-system/content/guidelines/ui-copy-rules.md`
+- `design-system/content/guidelines/button-copy.md`
+- `design-system/content/guidelines/voice-and-tone.md`
+- `design-system/content/guidelines/copy-implementation.md`
+- `design-system/content/guidelines/validation-messages.md` for errors
+
+Treat token values as constraints and Markdown as rationale and examples.
+
+- Use sentence case except documented page-title, feature-name, and navigation cases.
+- Write page titles in sentence case at the source and use the configured title formatter; do not fake title case with CSS.
+- Navigation destinations and breadcrumbs share the page-title source; grouping and account labels follow documented title case.
+- Buttons are concise, outcome-led, and normally one to three words. Use standard labels such as “Save” rather than “Save changes”; avoid generic “Submit” where a specific outcome is known.
+- Fragments such as header descriptions, hints, tooltips, and validation text use the documented punctuation; do not add exclamation marks.
+- Errors explain recovery without blame or alarm. Avoid unnecessary “success,” “successfully,” “we,” and “our.”
+- Use a shared formatting or validation-message utility when one exists in this repo; otherwise implement the documented behavior once in a shared utility. Do not import helpers from another repository.

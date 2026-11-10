@@ -1,0 +1,27 @@
+---
+description: Apply GDS form composition, controls, validation, and Save behavior to form pages and forms inside dialogs or drawers
+alwaysApply: false
+---
+
+# GDS forms
+
+Read:
+
+- `design-system/patterns/form-page-content.md`
+- `design-system/patterns/form-validation.md`
+- `design-system/components/gds/form/`
+- `design-system/content/guidelines/validation-messages.md`
+
+Required checks:
+
+- Compose form groups from `@granicus/gds-core` path imports. Default to one-column fields and choose multi-column layouts intentionally.
+- Form-page fields use `standard`; filters and authentication may use `outlined`.
+- Use labels without colons, native required semantics, and helper text for essential guidance.
+- Keep one page-level primary Save in the shell-owned header; disable it only while submitting, not because the form is incomplete.
+- Show no errors on first paint. Validate a field after blur and validate all fields on Save or Apply.
+- A form page gets one full-width `GdsAlert` between the page header and all content after failed submission.
+- A single-field dialog or drawer uses inline errors only; a multi-field overlay places one alert at the top of its scrollable body.
+- With blur validation in a dialog, focus after the transition instead of using field `autoFocus`.
+- Never nest a group card inside itself or use layout dividers between sections.
+
+Do not import `@gds/components` or `@mui/material`. If a requested form capability has no `Gds*` export, name the conflict before adding a dependency.

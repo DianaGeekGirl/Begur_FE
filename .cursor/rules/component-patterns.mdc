@@ -1,0 +1,32 @@
+---
+description: React component and Redux slice patterns
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Component Patterns
+
+## React components
+
+- Use functional components only.
+- Type props with an `interface` named `<ComponentName>Props`.
+- Prefer named exports for components, hooks, slices, and utils.
+- Default exports are reserved for lazy-loaded route pages when required by the bundler pattern.
+
+## Props and state
+
+- Keep props minimal and explicit.
+- Lift state only when multiple siblings need it; otherwise keep state local.
+- Use Redux Toolkit for shared/cross-page client state; do not invent a second global store.
+
+## Redux slices
+
+- Place slices under `src/slices/<feature>/`.
+- File names: `<feature>-slice.ts`, `<feature>-api.ts`.
+- Export actions and reducer as named exports; no default exports from slices.
+- Use typed hooks from `src/slices/hooks.ts` (`useAppDispatch`, `useAppSelector`).
+
+## Security
+
+- Do not render untrusted HTML. If a real case requires `dangerouslySetInnerHTML`, add DOMPurify and sanitize first.
+- Never log auth tokens, cookies, or PII.
