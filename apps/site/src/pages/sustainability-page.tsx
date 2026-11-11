@@ -1,6 +1,6 @@
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
 import { photoBackground, photos } from '@/photos.ts'
@@ -41,7 +41,7 @@ const points = [
 
 function QuoteBand() {
   return (
-    <GdsBox
+    <Box
       sx={{
         height: draft.hero,
         display: 'flex',
@@ -53,9 +53,9 @@ function QuoteBand() {
         px: '80px',
       }}
     >
-      <GdsBox sx={{ bgcolor: 'rgba(28, 32, 28, 0.55)', px: '48px', py: '28px', maxWidth: 1480 }}>
+      <Box sx={{ bgcolor: 'rgba(28, 32, 28, 0.55)', px: '48px', py: '28px', maxWidth: 1480 }}>
         {quote.map((line) => (
-          <GdsTypography
+          <Typography
             key={line}
             className="begur-serif"
             sx={{
@@ -69,10 +69,10 @@ function QuoteBand() {
             }}
           >
             {line}
-          </GdsTypography>
+          </Typography>
         ))}
-      </GdsBox>
-    </GdsBox>
+      </Box>
+    </Box>
   )
 }
 
@@ -80,11 +80,11 @@ export function SustainabilityPage() {
   return (
     <SiteFrame>
       <QuoteBand />
-      <GdsStack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '48px' }}>
+      <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '48px' }}>
         <SectionTitle>Stewardship, Not Just Sustainability</SectionTitle>
-        <GdsBox sx={{ textAlign: 'center', maxWidth: 1180 }}>
+        <Box sx={{ textAlign: 'center', maxWidth: 1180 }}>
           {intro.map((line) => (
-            <GdsTypography
+            <Typography
               key={line}
               className="begur-section-copy"
               sx={{
@@ -97,10 +97,10 @@ export function SustainabilityPage() {
               }}
             >
               {line}
-            </GdsTypography>
+            </Typography>
           ))}
-        </GdsBox>
-        <GdsBox
+        </Box>
+        <Box
           sx={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
@@ -111,23 +111,23 @@ export function SustainabilityPage() {
           }}
         >
           {points.map((point) => (
-            <GdsStack key={point.title} sx={{ gap: '10px' }}>
-              <GdsTypography
+            <Stack key={point.title} sx={{ gap: '10px' }}>
+              <Typography
                 className="begur-story-heading"
                 sx={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 20, color: brand.ink }}
               >
                 {point.title}
-              </GdsTypography>
-              <GdsTypography
+              </Typography>
+              <Typography
                 className="begur-section-copy"
                 sx={{ fontFamily: 'Montserrat, sans-serif', fontSize: 18, lineHeight: 1.55, color: brand.ink }}
               >
                 {point.copy}
-              </GdsTypography>
-            </GdsStack>
+              </Typography>
+            </Stack>
           ))}
-        </GdsBox>
-      </GdsStack>
+        </Box>
+      </Stack>
     </SiteFrame>
   )
 }

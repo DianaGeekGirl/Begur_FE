@@ -74,7 +74,7 @@ Run these from a terminal, in order.
 
 The site follows the Granicus Design System. The documents live in `design-system/`, and the matching rules live in `.cursor/rules/`.
 
-Pages use `Gds*` components from `@granicus/gds-core`, one component per import path. Colour and spacing come from the theme in `apps/site/src/main.tsx` and the brand tokens in `apps/site/src/brand.ts`. Sections are separated by surface colour and spacing. Copy, buttons, and page structure follow those design-system documents.
+Pages use public Material UI components. Colour and spacing come from the theme in `packages/ui/src/theme.tsx` and the brand tokens in `apps/site/src/brand.ts`. Sections are separated by surface colour and spacing.
 
 ## Photo placeholders
 

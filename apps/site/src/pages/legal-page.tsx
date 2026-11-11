@@ -1,4 +1,4 @@
-import { GdsStack } from '@granicus/gds-core/GdsStack'
+import Stack from '@mui/material/Stack'
 
 import { BodyCopy, SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
 
@@ -21,10 +21,10 @@ export function LegalPage({ page }: { page: keyof typeof pages }) {
   const content = pages[page]
   return (
     <SiteFrame pinFooter>
-      <GdsStack sx={{ px: '160px', pt: '96px', pb: '120px', gap: '28px', alignItems: 'center' }}>
+      <Stack sx={{ px: '160px', pt: '96px', pb: '120px', gap: '28px', alignItems: 'center' }}>
         <SectionTitle>{content.title}</SectionTitle>
         <BodyCopy>{content.copy}</BodyCopy>
-      </GdsStack>
+      </Stack>
     </SiteFrame>
   )
 }

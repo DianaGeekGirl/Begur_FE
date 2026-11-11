@@ -1,6 +1,6 @@
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
 import { photoBackground, photos } from '@/photos.ts'
@@ -69,7 +69,7 @@ function PillarIcon({ name }: { name: (typeof pillars)[number]['icon'] }) {
 
 function StoryIntro() {
   return (
-    <GdsBox
+    <Box
       sx={{
         position: 'relative',
         height: draft.hero,
@@ -81,7 +81,7 @@ function StoryIntro() {
         backgroundPosition: 'center',
       }}
     >
-      <GdsTypography
+      <Typography
         component="h1"
         className="begur-serif"
         sx={{
@@ -94,25 +94,25 @@ function StoryIntro() {
         }}
       >
         Our Story
-      </GdsTypography>
-      <GdsBox sx={{ position: 'absolute', left: '48px', top: '50%', transform: 'translateY(-50%)', maxWidth: 420 }}>
+      </Typography>
+      <Box sx={{ position: 'absolute', left: '48px', top: '50%', transform: 'translateY(-50%)', maxWidth: 420 }}>
         {visualNotes.map((line) => (
-          <GdsTypography key={line} sx={{ fontFamily: brand.sans, fontSize: 16, lineHeight: 1.45, color: brand.white }}>
+          <Typography key={line} sx={{ fontFamily: brand.sans, fontSize: 16, lineHeight: 1.45, color: brand.white }}>
             {line}
-          </GdsTypography>
+          </Typography>
         ))}
-      </GdsBox>
-    </GdsBox>
+      </Box>
+    </Box>
   )
 }
 
 function StoryCopy() {
   return (
-    <GdsStack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '36px' }}>
+    <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '36px' }}>
       <SectionTitle>Why Begur Exists</SectionTitle>
-      <GdsBox sx={{ textAlign: 'center' }}>
+      <Box sx={{ textAlign: 'center' }}>
         {why.map((line) => (
-          <GdsTypography
+          <Typography
             key={line}
             className="begur-section-copy"
             sx={{
@@ -125,10 +125,10 @@ function StoryCopy() {
             }}
           >
             {line}
-          </GdsTypography>
+          </Typography>
         ))}
-      </GdsBox>
-      <GdsTypography
+      </Box>
+      <Typography
         className="begur-story-heading"
         sx={{
           fontFamily: 'Montserrat, sans-serif',
@@ -139,14 +139,14 @@ function StoryCopy() {
         }}
       >
         Building Prosperity at Origin
-      </GdsTypography>
-      <GdsBox sx={{ display: 'flex', alignItems: 'center', width: 860 }}>
+      </Typography>
+      <Box sx={{ display: 'flex', alignItems: 'center', width: 860 }}>
         {pillars.map((pillar, index) => (
-          <GdsBox key={pillar.icon} sx={{ display: 'flex', alignItems: 'center', flex: 1 }}>
-            {index > 0 ? <GdsBox sx={{ width: '1px', height: 88, bgcolor: brand.coral, flexShrink: 0 }} /> : null}
-            <GdsStack sx={{ alignItems: 'center', gap: '12px', flex: 1 }}>
+          <Box key={pillar.icon} sx={{ display: 'flex', alignItems: 'center', flex: 1 }}>
+            {index > 0 ? <Box sx={{ width: '1px', height: 88, bgcolor: brand.coral, flexShrink: 0 }} /> : null}
+            <Stack sx={{ alignItems: 'center', gap: '12px', flex: 1 }}>
               <PillarIcon name={pillar.icon} />
-              <GdsTypography
+              <Typography
                 className="begur-story-heading"
                 sx={{
                   fontFamily: 'Montserrat, sans-serif',
@@ -162,12 +162,12 @@ function StoryCopy() {
                 {pillar.label[0]}
                 <br />
                 {pillar.label[1]}
-              </GdsTypography>
-            </GdsStack>
-          </GdsBox>
+              </Typography>
+            </Stack>
+          </Box>
         ))}
-      </GdsBox>
-      <GdsTypography
+      </Box>
+      <Typography
         className="begur-story-heading"
         sx={{
           mt: '12px',
@@ -179,10 +179,10 @@ function StoryCopy() {
         }}
       >
         Every Bean Carries A Promise
-      </GdsTypography>
-      <GdsBox sx={{ textAlign: 'center', mt: '-12px' }}>
+      </Typography>
+      <Box sx={{ textAlign: 'center', mt: '-12px' }}>
         {promises.map((line) => (
-          <GdsTypography
+          <Typography
             key={line}
             className="begur-section-copy"
             sx={{
@@ -195,10 +195,10 @@ function StoryCopy() {
             }}
           >
             {line}
-          </GdsTypography>
+          </Typography>
         ))}
-      </GdsBox>
-    </GdsStack>
+      </Box>
+    </Stack>
   )
 }
 
@@ -208,7 +208,7 @@ export function StoryPage() {
       <StoryIntro />
       <StoryCopy />
       <PhotoBand image={photos.storyStore} label="Our Story" />
-      <GdsBox sx={{ height: 38 }} />
+      <Box sx={{ height: 38 }} />
       <PhotoBand image={photos.storyMill} label="Our Story" />
     </SiteFrame>
   )

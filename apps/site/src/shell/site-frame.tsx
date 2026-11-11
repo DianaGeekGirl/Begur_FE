@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState, type ReactNode } from 'react'
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
 import { photoBackground } from '@/photos.ts'
@@ -22,7 +22,7 @@ export function SiteFrame({ children, pinFooter = false }: { children: ReactNode
   }, [pinFooter])
 
   return (
-    <GdsBox
+    <Box
       sx={{
         minHeight,
         display: 'flex',
@@ -33,11 +33,11 @@ export function SiteFrame({ children, pinFooter = false }: { children: ReactNode
       }}
     >
       <SiteHeader />
-      <GdsBox component="main" sx={{ flex: pinFooter ? 1 : undefined }}>
+      <Box component="main" sx={{ flex: pinFooter ? 1 : undefined }}>
         {children}
-      </GdsBox>
+      </Box>
       <SiteFooter />
-    </GdsBox>
+    </Box>
   )
 }
 
@@ -53,7 +53,7 @@ export function PhotoBand({
   height?: number
 }) {
   return (
-    <GdsBox
+    <Box
       role="img"
       aria-label={label ?? 'Begur estate'}
       sx={{
@@ -68,8 +68,8 @@ export function PhotoBand({
       }}
     >
       {label ? (
-        <GdsBox sx={{ textAlign: 'center' }}>
-          <GdsTypography
+        <Box sx={{ textAlign: 'center' }}>
+          <Typography
             className="begur-serif"
             sx={{
               fontFamily: brand.serif,
@@ -81,9 +81,9 @@ export function PhotoBand({
             }}
           >
             {label}
-          </GdsTypography>
+          </Typography>
           {note ? (
-            <GdsTypography
+            <Typography
               sx={{
                 mt: '18px',
                 fontFamily: brand.sans,
@@ -94,11 +94,11 @@ export function PhotoBand({
               }}
             >
               {note}
-            </GdsTypography>
+            </Typography>
           ) : null}
-        </GdsBox>
+        </Box>
       ) : null}
-    </GdsBox>
+    </Box>
   )
 }
 
@@ -114,7 +114,7 @@ export function Hero({
   titleSize?: number
 }) {
   return (
-    <GdsBox
+    <Box
       sx={{
         height: draft.hero,
         display: 'flex',
@@ -127,8 +127,8 @@ export function Hero({
         boxSizing: 'border-box',
       }}
     >
-      <GdsBox sx={{ textAlign: 'center', color: brand.cream, maxWidth: titleSize > 80 ? 1600 : 1500 }}>
-        <GdsTypography
+      <Box sx={{ textAlign: 'center', color: brand.cream, maxWidth: titleSize > 80 ? 1600 : 1500 }}>
+        <Typography
           component="h1"
           className="begur-serif"
           sx={{
@@ -140,18 +140,18 @@ export function Hero({
           }}
         >
           {title}
-        </GdsTypography>
+        </Typography>
         {note ? (
-          <GdsTypography sx={{ mt: 2, fontFamily: brand.sans, fontSize: 21, color: brand.cream }}>{note}</GdsTypography>
+          <Typography sx={{ mt: 2, fontFamily: brand.sans, fontSize: 21, color: brand.cream }}>{note}</Typography>
         ) : null}
-      </GdsBox>
-    </GdsBox>
+      </Box>
+    </Box>
   )
 }
 
 export function SectionTitle({ children }: { children: string }) {
   return (
-    <GdsTypography
+    <Typography
       component="h2"
       className="begur-serif"
       sx={{
@@ -164,13 +164,13 @@ export function SectionTitle({ children }: { children: string }) {
       }}
     >
       {children}
-    </GdsTypography>
+    </Typography>
   )
 }
 
 export function BodyCopy({ children, size = draft.body }: { children: string; size?: number }) {
   return (
-    <GdsTypography
+    <Typography
       sx={{
         fontFamily: brand.sans,
         fontSize: size,
@@ -183,6 +183,6 @@ export function BodyCopy({ children, size = draft.body }: { children: string; si
       }}
     >
       {children}
-    </GdsTypography>
+    </Typography>
   )
 }

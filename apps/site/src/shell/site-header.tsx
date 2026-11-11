@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router'
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsButton } from '@granicus/gds-core/GdsButton'
-import { GdsDrawer } from '@granicus/gds-core/GdsDrawer'
-import { GdsIconButton } from '@granicus/gds-core/GdsIconButton'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
-import { MenuIcon } from '@granicus/gds-core/MenuIcon'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import Drawer from '@mui/material/Drawer'
+import IconButton from '@mui/material/IconButton'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
+import Menu from '@mui/icons-material/Menu'
 
 import { brand, draft, navLinks, trailingLinks, yieldLinks } from '@/brand.ts'
 import { Logo } from '@/shell/logo.tsx'
@@ -30,13 +30,13 @@ const linkSx = {
 function NavLink({ label, lines, to }: { label: string; lines: readonly string[]; to: string }) {
   return (
     <RouterLink to={to} aria-label={label} style={{ textDecoration: 'none' }}>
-      <GdsTypography className="begur-nav" sx={linkSx}>
+      <Typography className="begur-nav" sx={linkSx}>
         {lines.map((line) => (
           <span key={line} style={{ display: 'block', ...navFont }}>
             {line}
           </span>
         ))}
-      </GdsTypography>
+      </Typography>
     </RouterLink>
   )
 }
@@ -52,7 +52,7 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
   const navigate = useNavigate()
 
   return (
-    <GdsBox
+    <Box
       component="header"
       sx={{
         position: 'relative',
@@ -67,11 +67,11 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
         boxSizing: 'border-box',
       }}
     >
-      <GdsStack direction="row" sx={{ alignItems: 'center', width: '100%', gap: 4 }}>
+      <Stack direction="row" sx={{ alignItems: 'center', width: '100%', gap: 4 }}>
         <RouterLink to="/" aria-label="Begur Coffee LLP home" style={{ lineHeight: 0, textDecoration: 'none' }}>
           <Logo />
         </RouterLink>
-        <GdsStack
+        <Stack
           component="nav"
           aria-label="Primary"
           direction="row"
@@ -80,12 +80,12 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
           {navLinks.map((link) => (
             <NavLink key={link.to} label={link.label} lines={link.lines} to={link.to} />
           ))}
-          <GdsBox
+          <Box
             sx={{ position: 'relative' }}
             onMouseEnter={() => setYieldsOpen(true)}
             onMouseLeave={() => setYieldsOpen(false)}
           >
-            <GdsButton
+            <Button
               id="yields-button"
               aria-haspopup="menu"
               aria-expanded={yieldsOpen}
@@ -109,8 +109,8 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
               }}
             >
               Yields
-            </GdsButton>
-            <GdsBox
+            </Button>
+            <Box
               id="yields-menu"
               role="menu"
               aria-labelledby="yields-button"
@@ -123,7 +123,7 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
                 pt: '8px',
               }}
             >
-              <GdsBox
+              <Box
                 sx={{
                   position: 'relative',
                   minWidth: 240,
@@ -143,7 +143,7 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
                 }}
               >
                 {yieldLinks.map((link) => (
-                  <GdsBox
+                  <Box
                     key={link.to}
                     component="button"
                     role="menuitem"
@@ -170,30 +170,30 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
                     }}
                   >
                     {link.label}
-                  </GdsBox>
+                  </Box>
                 ))}
-              </GdsBox>
-            </GdsBox>
-          </GdsBox>
+              </Box>
+            </Box>
+          </Box>
           {trailingLinks.map((link) => (
             <NavLink key={link.to} label={link.label} lines={link.lines} to={link.to} />
           ))}
-        </GdsStack>
-        <GdsIconButton
+        </Stack>
+        <IconButton
           aria-label="Open menu"
           onClick={() => setMenuOpen(true)}
           sx={{ display: { lg: 'none' }, ml: 'auto', color: brand.ink }}
         >
-          <MenuIcon />
-        </GdsIconButton>
-      </GdsStack>
-      <GdsDrawer anchor="right" open={menuOpen} onClose={() => setMenuOpen(false)}>
-        <GdsStack component="nav" aria-label="Mobile" sx={{ p: 3, gap: 2, width: 280, bgcolor: brand.white, height: '100%' }}>
+          <Menu />
+        </IconButton>
+      </Stack>
+      <Drawer anchor="right" open={menuOpen} onClose={() => setMenuOpen(false)}>
+        <Stack component="nav" aria-label="Mobile" sx={{ p: 3, gap: 2, width: 280, bgcolor: brand.white, height: '100%' }}>
           {[...navLinks, { label: 'Yields', lines: ['Yields'], to: '/yields' }, ...yieldLinks.map((link) => ({ ...link, lines: [link.label] })), ...trailingLinks].map((link) => (
             <NavLink key={link.to} label={link.label} lines={link.lines} to={link.to} />
           ))}
-        </GdsStack>
-      </GdsDrawer>
-    </GdsBox>
+        </Stack>
+      </Drawer>
+    </Box>
   )
 }

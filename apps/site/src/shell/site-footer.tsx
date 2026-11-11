@@ -1,7 +1,7 @@
 import { Link as RouterLink } from 'react-router'
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
 
@@ -17,7 +17,7 @@ const footerLink = {
 
 export function SiteFooter() {
   return (
-    <GdsBox
+    <Box
       component="footer"
       sx={{
         height: draft.footer,
@@ -28,22 +28,22 @@ export function SiteFooter() {
         alignItems: 'center',
       }}
     >
-      <GdsStack direction="row" sx={{ width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
-        <GdsTypography sx={footerLink}>Copyright Begur 2026</GdsTypography>
-        <GdsStack direction="row" sx={{ gap: '18px', alignItems: 'center' }}>
+      <Stack direction="row" sx={{ width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Typography sx={footerLink}>Copyright Begur 2026</Typography>
+        <Stack direction="row" sx={{ gap: '18px', alignItems: 'center' }}>
           <RouterLink to="/shipping" style={{ textDecoration: 'none' }}>
-            <GdsTypography sx={footerLink}>Shipping</GdsTypography>
+            <Typography sx={footerLink}>Shipping</Typography>
           </RouterLink>
-          <GdsTypography sx={footerLink}>|</GdsTypography>
+          <Typography sx={footerLink}>|</Typography>
           <RouterLink to="/terms" style={{ textDecoration: 'none' }}>
-            <GdsTypography sx={footerLink}>Terms & Conditions</GdsTypography>
+            <Typography sx={footerLink}>Terms & Conditions</Typography>
           </RouterLink>
-          <GdsTypography sx={footerLink}>|</GdsTypography>
+          <Typography sx={footerLink}>|</Typography>
           <RouterLink to="/privacy" style={{ textDecoration: 'none' }}>
-            <GdsTypography sx={footerLink}>Privacy</GdsTypography>
+            <Typography sx={footerLink}>Privacy</Typography>
           </RouterLink>
-        </GdsStack>
-      </GdsStack>
-    </GdsBox>
+        </Stack>
+      </Stack>
+    </Box>
   )
 }

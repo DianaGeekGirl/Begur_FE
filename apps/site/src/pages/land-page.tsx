@@ -1,6 +1,6 @@
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
 import { photoBackground, photos } from '@/photos.ts'
@@ -28,7 +28,7 @@ const region = [
 
 function LandIntro() {
   return (
-    <GdsBox
+    <Box
       sx={{
         position: 'relative',
         height: draft.hero,
@@ -40,7 +40,7 @@ function LandIntro() {
         backgroundPosition: 'center',
       }}
     >
-      <GdsTypography
+      <Typography
         component="h1"
         className="begur-serif"
         sx={{
@@ -53,29 +53,29 @@ function LandIntro() {
         }}
       >
         The Land
-      </GdsTypography>
-      <GdsBox sx={{ position: 'absolute', left: '48px', bottom: '36px', maxWidth: 980 }}>
+      </Typography>
+      <Box sx={{ position: 'absolute', left: '48px', bottom: '36px', maxWidth: 980 }}>
         {flowerNotes.map((line) => (
-          <GdsTypography
+          <Typography
             key={line}
             sx={{ fontFamily: brand.sans, fontSize: 18, lineHeight: 1.45, color: brand.white }}
           >
             {line}
-          </GdsTypography>
+          </Typography>
         ))}
-      </GdsBox>
-    </GdsBox>
+      </Box>
+    </Box>
   )
 }
 
 function Region() {
   return (
-    <GdsStack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '40px' }}>
+    <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '40px' }}>
       <SectionTitle>A Region Like No Other</SectionTitle>
       {region.map((lines) => (
-        <GdsBox key={lines[0]} sx={{ textAlign: 'center' }}>
+        <Box key={lines[0]} sx={{ textAlign: 'center' }}>
           {lines.map((line) => (
-            <GdsTypography
+            <Typography
               key={line}
               className="begur-section-copy"
               sx={{
@@ -88,11 +88,11 @@ function Region() {
               }}
             >
               {line}
-            </GdsTypography>
+            </Typography>
           ))}
-        </GdsBox>
+        </Box>
       ))}
-    </GdsStack>
+    </Stack>
   )
 }
 
@@ -102,9 +102,9 @@ export function LandPage() {
       <LandIntro />
       <Region />
       <PhotoBand image={photos.landFalls} label="The Land" note="need to get irruppu picture here" />
-      <GdsBox sx={{ height: 38 }} />
+      <Box sx={{ height: 38 }} />
       <PhotoBand image={photos.landGathering} label="The Land" />
-      <GdsBox sx={{ height: 38 }} />
+      <Box sx={{ height: 38 }} />
       <PhotoBand image={photos.landPath} label="The Land" />
     </SiteFrame>
   )

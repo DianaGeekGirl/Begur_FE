@@ -1,6 +1,6 @@
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
 import { photos } from '@/photos.ts'
@@ -14,20 +14,20 @@ const intro = [
 
 function YieldsMark() {
   return (
-    <GdsStack sx={{ alignItems: 'center', gap: '18px', mt: '28px' }}>
+    <Stack sx={{ alignItems: 'center', gap: '18px', mt: '28px' }}>
       <svg width="84" height="78" viewBox="0 0 84 78" fill="none" aria-hidden="true">
         <path d="M10 6 L36 42" stroke={brand.ink} strokeWidth="9" strokeLinecap="square" />
         <path d="M74 6 L46 44" stroke={brand.coral} strokeWidth="9" strokeLinecap="square" />
         <rect x="32" y="38" width="8" height="34" fill={brand.ink} />
         <rect x="44" y="38" width="8" height="34" fill={brand.ink} />
       </svg>
-      <GdsTypography
+      <Typography
         className="begur-story-heading"
         sx={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 18, letterSpacing: '0.42em', color: brand.ink }}
       >
         BEGUR
-      </GdsTypography>
-      <GdsTypography
+      </Typography>
+      <Typography
         className="begur-story-heading"
         sx={{
           mt: '-10px',
@@ -40,13 +40,13 @@ function YieldsMark() {
         }}
       >
         YIELDS
-      </GdsTypography>
-      <GdsTypography sx={{ fontFamily: 'Montserrat, sans-serif', fontSize: 16, letterSpacing: '0.22em', color: brand.ink }}>
+      </Typography>
+      <Typography sx={{ fontFamily: 'Montserrat, sans-serif', fontSize: 16, letterSpacing: '0.22em', color: brand.ink }}>
         FARM
         <span style={{ color: brand.coral }}> • KNOWLEDGE • </span>
         FUTURE
-      </GdsTypography>
-    </GdsStack>
+      </Typography>
+    </Stack>
   )
 }
 
@@ -54,11 +54,11 @@ export function YieldsPage() {
   return (
     <SiteFrame>
       <PhotoBand image={photos.yields} height={draft.hero} />
-      <GdsStack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '36px' }}>
+      <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '36px' }}>
         <SectionTitle>Farm. Knowledge. Future.</SectionTitle>
-        <GdsBox sx={{ textAlign: 'center' }}>
+        <Box sx={{ textAlign: 'center' }}>
           {intro.map((line) => (
-            <GdsTypography
+            <Typography
               key={line}
               className="begur-section-copy"
               sx={{
@@ -71,11 +71,11 @@ export function YieldsPage() {
               }}
             >
               {line}
-            </GdsTypography>
+            </Typography>
           ))}
-        </GdsBox>
+        </Box>
         <YieldsMark />
-      </GdsStack>
+      </Stack>
     </SiteFrame>
   )
 }

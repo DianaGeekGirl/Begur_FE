@@ -1,6 +1,6 @@
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
 import { photoBackground, photos } from '@/photos.ts'
@@ -14,8 +14,8 @@ const shotNotes = [
 
 function PeopleIntro() {
   return (
-    <GdsBox sx={{ display: 'grid', gridTemplateColumns: '25% 1fr', height: draft.hero }}>
-      <GdsBox
+    <Box sx={{ display: 'grid', gridTemplateColumns: '25% 1fr', height: draft.hero }}>
+      <Box
         sx={{
           bgcolor: brand.olive,
           display: 'flex',
@@ -25,18 +25,18 @@ function PeopleIntro() {
           boxSizing: 'border-box',
         }}
       >
-        <GdsStack sx={{ gap: '10px' }}>
+        <Stack sx={{ gap: '10px' }}>
           {shotNotes.map((line) => (
-            <GdsTypography
+            <Typography
               key={line}
               sx={{ fontFamily: brand.sans, fontSize: 18, lineHeight: 1.35, color: brand.cream }}
             >
               {line}
-            </GdsTypography>
+            </Typography>
           ))}
-        </GdsStack>
-      </GdsBox>
-      <GdsBox
+        </Stack>
+      </Box>
+      <Box
         sx={{
           display: 'flex',
           alignItems: 'center',
@@ -46,7 +46,7 @@ function PeopleIntro() {
           backgroundPosition: 'center',
         }}
       >
-        <GdsTypography
+        <Typography
           component="h1"
           className="begur-serif"
           sx={{
@@ -59,9 +59,9 @@ function PeopleIntro() {
           }}
         >
           The People
-        </GdsTypography>
-      </GdsBox>
-    </GdsBox>
+        </Typography>
+      </Box>
+    </Box>
   )
 }
 
@@ -85,12 +85,12 @@ const keepers = [
 
 function Keepers() {
   return (
-    <GdsStack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '40px' }}>
+    <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '40px' }}>
       <SectionTitle>The Keepers Of The Land</SectionTitle>
       {keepers.map((lines) => (
-        <GdsBox key={lines[0]} sx={{ textAlign: 'center' }}>
+        <Box key={lines[0]} sx={{ textAlign: 'center' }}>
           {lines.map((line) => (
-            <GdsTypography
+            <Typography
               key={line}
               className="begur-keepers-copy"
               sx={{
@@ -103,11 +103,11 @@ function Keepers() {
               }}
             >
               {line}
-            </GdsTypography>
+            </Typography>
           ))}
-        </GdsBox>
+        </Box>
       ))}
-    </GdsStack>
+    </Stack>
   )
 }
 
@@ -117,29 +117,29 @@ export function PeoplePage() {
       <PeopleIntro />
       <Keepers />
       <PhotoBand image={photos.peopleHall} label="The People" />
-      <GdsBox sx={{ height: 38 }} />
+      <Box sx={{ height: 38 }} />
       <PhotoBand image={photos.peopleCourtyard} label="The People" />
-      <GdsBox sx={{ height: 38 }} />
-      <GdsBox
+      <Box sx={{ height: 38 }} />
+      <Box
         role="img"
         aria-label="The People"
         sx={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', height: draft.hero }}
       >
-        <GdsBox
+        <Box
           sx={{
             backgroundImage: photoBackground(photos.peopleTheyyamLeft),
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
         />
-        <GdsBox
+        <Box
           sx={{
             backgroundImage: photoBackground(photos.peopleTheyyamRight),
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
         />
-        <GdsTypography
+        <Typography
           className="begur-serif"
           sx={{
             position: 'absolute',
@@ -156,9 +156,9 @@ export function PeoplePage() {
           }}
         >
           The People
-        </GdsTypography>
-      </GdsBox>
-      <GdsBox sx={{ height: 38 }} />
+        </Typography>
+      </Box>
+      <Box sx={{ height: 38 }} />
       <PhotoBand image={photos.peopleDance} label="The People" />
     </SiteFrame>
   )

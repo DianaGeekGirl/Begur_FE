@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { GdsAlert } from '@granicus/gds-core/GdsAlert'
-import { GdsButton } from '@granicus/gds-core/GdsButton'
-import { GdsLink } from '@granicus/gds-core/GdsLink'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTextField } from '@granicus/gds-core/GdsTextField'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
-import { InstagramIcon } from '@granicus/gds-core/InstagramIcon'
-import { LinkedInIcon } from '@granicus/gds-core/LinkedInIcon'
+import Alert from '@mui/material/Alert'
+import Button from '@mui/material/Button'
+import Link from '@mui/material/Link'
+import Stack from '@mui/material/Stack'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
+import Instagram from '@mui/icons-material/Instagram'
+import LinkedIn from '@mui/icons-material/LinkedIn'
 
 import { brand } from '@/brand.ts'
 import { photos } from '@/photos.ts'
@@ -28,16 +28,16 @@ export function ContactPage() {
   return (
     <SiteFrame>
       <Hero title="Partner With Us" image={photos.contact} />
-      <GdsStack component="section" sx={{ px: '160px', pt: '96px', pb: '88px', gap: '28px', alignItems: 'center' }}>
+      <Stack component="section" sx={{ px: '160px', pt: '96px', pb: '88px', gap: '28px', alignItems: 'center' }}>
         <SectionTitle>Who We Serve</SectionTitle>
         <BodyCopy size={24}>
           Whether you’re an importer, specialty roaster, hospitality brand, conscious customer or a retailer, Begur offers transparent sourcing, exceptional quality and meaningful impact.
         </BodyCopy>
-        <GdsTypography sx={{ color: brand.coral, fontFamily: brand.sans, fontWeight: 600, fontSize: 24, mt: '12px' }}>
+        <Typography sx={{ color: brand.coral, fontFamily: brand.sans, fontWeight: 600, fontSize: 24, mt: '12px' }}>
           Start a Conversation / request samples
-        </GdsTypography>
+        </Typography>
         {sent ? (
-          <GdsAlert severity="success">Thank you. We have your message and will reply from Begur.</GdsAlert>
+          <Alert severity="success">Thank you. We have your message and will reply from Begur.</Alert>
         ) : null}
         <form
           noValidate
@@ -54,17 +54,17 @@ export function ContactPage() {
           {contactFields.map((field) => {
             const invalid = Boolean(errors[field.id])
             return (
-              <GdsStack
+              <Stack
                 key={field.id}
                 direction={{ xs: 'column', sm: 'row' }}
                 sx={{ alignItems: { sm: field.multiline ? 'flex-start' : 'center' }, gap: 2 }}
               >
                 <label htmlFor={field.id} style={{ width: 180, paddingTop: field.multiline ? 8 : 0 }}>
-                  <GdsTypography component="span" sx={{ fontFamily: brand.sans, fontSize: 24, color: invalid ? brand.coral : brand.ink }}>
+                  <Typography component="span" sx={{ fontFamily: brand.sans, fontSize: 24, color: invalid ? brand.coral : brand.ink }}>
                     {field.label}
-                  </GdsTypography>
+                  </Typography>
                 </label>
-                <GdsTextField
+                <TextField
                   id={field.id}
                   name={field.id}
                   type={field.type ?? 'text'}
@@ -96,29 +96,29 @@ export function ContactPage() {
                     },
                   }}
                 />
-              </GdsStack>
+              </Stack>
             )
           })}
-          <GdsButton type="submit" variant="contained" sx={{ justifySelf: 'center', bgcolor: brand.ink }}>
+          <Button type="submit" variant="contained" sx={{ justifySelf: 'center', bgcolor: brand.ink }}>
             Send
-          </GdsButton>
+          </Button>
         </form>
-        <GdsTypography sx={{ color: brand.coral, fontFamily: brand.sans, fontWeight: 600, fontSize: 24, mt: '28px' }}>Better yet, see us in person!</GdsTypography>
+        <Typography sx={{ color: brand.coral, fontFamily: brand.sans, fontWeight: 600, fontSize: 24, mt: '28px' }}>Better yet, see us in person!</Typography>
         <BodyCopy>Visit us 9:30am to 5:30pm, Monday - Saturday. Closed on Sundays and major holidays.</BodyCopy>
         <BodyCopy>
           Address: Begur Coffee LLP, Chenivada, Begur, Ponnampet 571216, South Kodagu Karnataka, India
         </BodyCopy>
         <BodyCopy>T: +918861023487    W: +918762348754    E: begurcoffeenquiry@begur.com</BodyCopy>
-        <GdsStack direction="row" sx={{ gap: 2, alignItems: 'center' }}>
-          <GdsTypography>Follow us</GdsTypography>
-          <GdsLink href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer" color="inherit">
-            <InstagramIcon />
-          </GdsLink>
-          <GdsLink href="https://www.linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" color="inherit">
-            <LinkedInIcon />
-          </GdsLink>
-        </GdsStack>
-      </GdsStack>
+        <Stack direction="row" sx={{ gap: 2, alignItems: 'center' }}>
+          <Typography>Follow us</Typography>
+          <Link href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer" color="inherit">
+            <Instagram />
+          </Link>
+          <Link href="https://www.linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" color="inherit">
+            <LinkedIn />
+          </Link>
+        </Stack>
+      </Stack>
     </SiteFrame>
   )
 }

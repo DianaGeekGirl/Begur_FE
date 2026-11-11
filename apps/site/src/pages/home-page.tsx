@@ -1,7 +1,7 @@
 import { Link as RouterLink } from 'react-router'
-import { GdsBox } from '@granicus/gds-core/GdsBox'
-import { GdsStack } from '@granicus/gds-core/GdsStack'
-import { GdsTypography } from '@granicus/gds-core/GdsTypography'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
 import { photoBackground, photos } from '@/photos.ts'
@@ -29,8 +29,8 @@ const manifesto = [
 
 export function HomePage() {
   return (
-    <GdsBox sx={{ bgcolor: brand.white, color: brand.ink, fontFamily: brand.sans }}>
-      <GdsBox
+    <Box sx={{ bgcolor: brand.white, color: brand.ink, fontFamily: brand.sans }}>
+      <Box
         sx={{
           height: draft.blossom,
           display: 'flex',
@@ -41,7 +41,7 @@ export function HomePage() {
           backgroundPosition: 'center 40%',
         }}
       >
-        <GdsBox
+        <Box
           sx={{
             width: 495,
             height: 433,
@@ -52,11 +52,11 @@ export function HomePage() {
           }}
         >
           <BannerLockup width={495} />
-        </GdsBox>
-      </GdsBox>
-      <GdsBox sx={{ height: 156, bgcolor: brand.white }} />
+        </Box>
+      </Box>
+      <Box sx={{ height: 156, bgcolor: brand.white }} />
       <SiteHeader tall />
-      <GdsBox
+      <Box
         component="main"
         sx={{
           height: draft.hero,
@@ -69,43 +69,43 @@ export function HomePage() {
           px: 2,
         }}
       >
-        <GdsBox sx={{ bgcolor: 'rgba(8, 28, 18, 0.9)', color: '#e7e2d6', px: '96px', py: '36px', textAlign: 'center' }}>
-          <GdsTypography
+        <Box sx={{ bgcolor: 'rgba(8, 28, 18, 0.9)', color: '#e7e2d6', px: '96px', py: '36px', textAlign: 'center' }}>
+          <Typography
             component="h1"
             className="begur-serif"
             sx={{ fontFamily: brand.serif, fontSize: draft.homeTitle, fontWeight: 400, lineHeight: 1.05, color: '#e7e2d6' }}
           >
             Where Coffee grows in the wild.
-          </GdsTypography>
-          <GdsTypography
+          </Typography>
+          <Typography
             className="begur-serif"
             sx={{ fontFamily: brand.serif, fontSize: draft.homeSubtitle, fontWeight: 400, lineHeight: 1.15, color: '#e7e2d6', mt: '6px' }}
           >
             From the forests of Kodagu to the world.
-          </GdsTypography>
-        </GdsBox>
-      </GdsBox>
-      <GdsStack sx={{ pt: '116px', pb: '80px', gap: '72px', alignItems: 'center', bgcolor: brand.cream }}>
-        <GdsTypography
+          </Typography>
+        </Box>
+      </Box>
+      <Stack sx={{ pt: '116px', pb: '80px', gap: '72px', alignItems: 'center', bgcolor: brand.cream }}>
+        <Typography
           component="h2"
           className="begur-manifesto"
           sx={{ m: 0, fontFamily: brand.serif, color: '#a34545', fontSize: draft.section, fontWeight: 700, lineHeight: 1 }}
         >
           Manifesto
-        </GdsTypography>
-        <GdsStack sx={{ gap: 0, alignItems: 'center' }}>
+        </Typography>
+        <Stack sx={{ gap: 0, alignItems: 'center' }}>
           {manifesto.map((line) => (
-            <GdsTypography
+            <Typography
               key={line}
               className="begur-manifesto-copy"
               sx={{ m: 0, fontFamily: 'Montserrat, sans-serif', fontSize: draft.body, fontWeight: 400, lineHeight: '42px', color: brand.ink, textAlign: 'center' }}
             >
               {line}
-            </GdsTypography>
+            </Typography>
           ))}
-        </GdsStack>
-      </GdsStack>
-      <GdsBox
+        </Stack>
+      </Stack>
+      <Box
         sx={{
           display: 'grid',
           gridTemplateColumns: `${draft.cardWidth}px ${draft.cardWidth}px`,
@@ -133,7 +133,7 @@ export function HomePage() {
               backgroundPosition: 'center',
             }}
           >
-            <GdsTypography
+            <Typography
               className="begur-serif"
               sx={{
                 fontFamily: brand.serif,
@@ -149,11 +149,11 @@ export function HomePage() {
                   {line}
                 </span>
               ))}
-            </GdsTypography>
+            </Typography>
           </RouterLink>
         ))}
-      </GdsBox>
+      </Box>
       <SiteFooter />
-    </GdsBox>
+    </Box>
   )
 }
