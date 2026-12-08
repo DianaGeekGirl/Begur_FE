@@ -2,7 +2,7 @@ import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
-import { brand, draft } from '@/brand.ts'
+import { brand, draft, openingHeight } from '@/brand.ts'
 import { photos } from '@/photos.ts'
 import { PhotoBand, SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
 
@@ -23,7 +23,7 @@ function YieldsMark() {
       </svg>
       <Typography
         className="begur-story-heading"
-        sx={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 18, letterSpacing: '0.42em', color: brand.ink }}
+        sx={{ fontFamily: brand.gothamBold, fontWeight: 700, fontSize: 18, letterSpacing: '0.42em', color: brand.ink }}
       >
         BEGUR
       </Typography>
@@ -31,7 +31,7 @@ function YieldsMark() {
         className="begur-story-heading"
         sx={{
           mt: '-10px',
-          fontFamily: 'Montserrat, sans-serif',
+          fontFamily: brand.gothamBold,
           fontWeight: 700,
           fontSize: 72,
           letterSpacing: '0.18em',
@@ -41,7 +41,7 @@ function YieldsMark() {
       >
         YIELDS
       </Typography>
-      <Typography sx={{ fontFamily: 'Montserrat, sans-serif', fontSize: 16, letterSpacing: '0.22em', color: brand.ink }}>
+      <Typography sx={{ fontFamily: brand.gothamMedium, fontWeight: 500, fontSize: 16, letterSpacing: '0.22em', color: brand.ink }}>
         FARM
         <span style={{ color: brand.coral }}> • KNOWLEDGE • </span>
         FUTURE
@@ -53,7 +53,7 @@ function YieldsMark() {
 export function YieldsPage() {
   return (
     <SiteFrame>
-      <PhotoBand image={photos.yields} height={draft.hero} />
+      <PhotoBand image={photos.yields} height={openingHeight} />
       <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '36px' }}>
         <SectionTitle>Farm. Knowledge. Future.</SectionTitle>
         <Box sx={{ textAlign: 'center' }}>
@@ -63,7 +63,7 @@ export function YieldsPage() {
               className="begur-section-copy"
               sx={{
                 display: 'block',
-                fontFamily: 'Montserrat, sans-serif',
+                fontFamily: brand.gotham,
                 fontSize: draft.body,
                 fontWeight: 400,
                 lineHeight: '38px',

@@ -1,6 +1,4 @@
-import { brand } from '@/brand.ts'
-
-const cream = '#f3efe6'
+const cream = '#f2efe6'
 
 /** Rounded flat-top hexagon, measured from the draft banner (884 x 776 grid). */
 const hexagonPath =
@@ -40,7 +38,7 @@ const coffeeLetters = [
   { letter: 'P', cx: 700 },
 ] as const
 
-const wordmarkFont = "Montserrat, 'Avenir Next', sans-serif"
+const wordmarkFont = '"Gotham Bold", sans-serif'
 
 /** Letters sit at the draft's measured positions, so spacing matches the logo artwork. */
 function Wordmark({ color }: { color: string }) {
@@ -86,13 +84,15 @@ export function BannerLockup({ width = 742 }: { width?: number }) {
   )
 }
 
-/** Header lockup: solid hexagon with a cream monogram, dark wordmark. */
-export function Logo() {
+/** Header lockup from the brand colour logo asset. */
+export function Logo({ height = 112, lockToScreen = false }: { height?: number; lockToScreen?: boolean }) {
+  const cssHeight = lockToScreen ? `calc(${height}px / var(--begur-ui, var(--begur-zoom, 1)))` : height
   return (
-    <svg width="132" height="132" viewBox="176 114 548 556" aria-hidden="true">
-      <path d={hexagonPath} fill={brand.ink} stroke="none" />
-      <Monogram color={brand.cream} strokeWidth={7.2} />
-      <Wordmark color={brand.ink} />
-    </svg>
+    <img
+      src="/logo-color.png"
+      alt=""
+      aria-hidden="true"
+      style={{ display: 'block', height: cssHeight, width: 'auto' }}
+    />
   )
 }

@@ -2,7 +2,7 @@ import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
-import { brand, draft } from '@/brand.ts'
+import { brand, draft, openingHeight } from '@/brand.ts'
 import { photoBackground, photos } from '@/photos.ts'
 import { PhotoBand, SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
 
@@ -14,10 +14,10 @@ const shotNotes = [
 
 function PeopleIntro() {
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: '25% 1fr', height: draft.hero }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: '25% 1fr', height: openingHeight }}>
       <Box
         sx={{
-          bgcolor: brand.olive,
+          bgcolor: brand.ink,
           display: 'flex',
           alignItems: 'flex-end',
           px: '32px',
@@ -95,7 +95,7 @@ function Keepers() {
               className="begur-keepers-copy"
               sx={{
                 display: 'block',
-                fontFamily: 'Montserrat, sans-serif',
+                fontFamily: brand.gotham,
                 fontSize: draft.body,
                 fontWeight: 400,
                 lineHeight: '38px',

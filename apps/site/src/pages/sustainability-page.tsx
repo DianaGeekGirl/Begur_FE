@@ -2,7 +2,7 @@ import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
-import { brand, draft } from '@/brand.ts'
+import { brand, draft, openingHeight } from '@/brand.ts'
 import { photoBackground, photos } from '@/photos.ts'
 import { SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
 
@@ -43,7 +43,7 @@ function QuoteBand() {
   return (
     <Box
       sx={{
-        height: draft.hero,
+        height: openingHeight,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -53,7 +53,7 @@ function QuoteBand() {
         px: '80px',
       }}
     >
-      <Box sx={{ bgcolor: 'rgba(28, 32, 28, 0.55)', px: '48px', py: '28px', maxWidth: 1480 }}>
+      <Box sx={{ bgcolor: brand.inkTint, px: '48px', py: '28px', maxWidth: 1480 }}>
         {quote.map((line) => (
           <Typography
             key={line}
@@ -89,7 +89,7 @@ export function SustainabilityPage() {
               className="begur-section-copy"
               sx={{
                 display: 'block',
-                fontFamily: 'Montserrat, sans-serif',
+                fontFamily: brand.gotham,
                 fontSize: draft.body,
                 fontWeight: 400,
                 lineHeight: '34px',
@@ -114,13 +114,13 @@ export function SustainabilityPage() {
             <Stack key={point.title} sx={{ gap: '10px' }}>
               <Typography
                 className="begur-story-heading"
-                sx={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 20, color: brand.ink }}
+                sx={{ fontFamily: brand.gothamBold, fontWeight: 700, fontSize: 20, color: brand.ink }}
               >
                 {point.title}
               </Typography>
               <Typography
                 className="begur-section-copy"
-                sx={{ fontFamily: 'Montserrat, sans-serif', fontSize: 18, lineHeight: 1.55, color: brand.ink }}
+                sx={{ fontFamily: brand.gotham, fontSize: 18, lineHeight: 1.55, color: brand.ink }}
               >
                 {point.copy}
               </Typography>

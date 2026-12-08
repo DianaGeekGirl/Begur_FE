@@ -2,7 +2,7 @@ import { useLayoutEffect, useState, type ReactNode } from 'react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
-import { brand, draft } from '@/brand.ts'
+import { brand, draft, openingHeight } from '@/brand.ts'
 import { photoBackground } from '@/photos.ts'
 import { SiteFooter } from '@/shell/site-footer.tsx'
 import { SiteHeader } from '@/shell/site-header.tsx'
@@ -27,7 +27,7 @@ export function SiteFrame({ children, pinFooter = false }: { children: ReactNode
         minHeight,
         display: 'flex',
         flexDirection: 'column',
-        bgcolor: brand.white,
+        bgcolor: brand.cream,
         color: brand.ink,
         fontFamily: brand.sans,
       }}
@@ -50,7 +50,7 @@ export function PhotoBand({
   image: string
   label?: string
   note?: string
-  height?: number
+  height?: number | string
 }) {
   return (
     <Box
@@ -116,7 +116,7 @@ export function Hero({
   return (
     <Box
       sx={{
-        height: draft.hero,
+        height: openingHeight,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

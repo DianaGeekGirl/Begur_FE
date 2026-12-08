@@ -22,7 +22,7 @@ export function SiteFooter() {
       sx={{
         height: draft.footer,
         boxSizing: 'border-box',
-        bgcolor: brand.white,
+        bgcolor: brand.footer,
         px: '48px',
         display: 'flex',
         alignItems: 'center',

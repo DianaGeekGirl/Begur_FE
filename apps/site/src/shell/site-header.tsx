@@ -1,30 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import Drawer from '@mui/material/Drawer'
-import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import Menu from '@mui/icons-material/Menu'
 
 import { brand, draft, navLinks, trailingLinks, yieldLinks } from '@/brand.ts'
 import { Logo } from '@/shell/logo.tsx'
 
 const navFont = {
-  fontFamily: 'Montserrat, sans-serif',
+  fontFamily: brand.gothamBold,
   fontWeight: 700,
 } as const
 
 const linkSx = {
   color: brand.ink,
   ...navFont,
-  fontSize: draft.nav,
+  fontSize: 'calc(19px / var(--begur-ui, var(--begur-zoom, 1)))',
   letterSpacing: '0.1em',
   lineHeight: 1.1,
   textAlign: 'center',
   textTransform: 'uppercase',
   textDecoration: 'none',
+  whiteSpace: 'nowrap',
+  flexShrink: 0,
 } as const
 
 function NavLink({ label, lines, to }: { label: string; lines: readonly string[]; to: string }) {
@@ -45,11 +44,70 @@ function yieldsMenuRequested(state: unknown) {
   return Boolean(state && typeof state === 'object' && 'yieldsMenu' in state && (state as { yieldsMenu?: boolean }).yieldsMenu)
 }
 
+const menuWidth = 280
+
+function YieldsMenuItems({
+  activeIndex,
+  onActive,
+  onChoose,
+}: {
+  activeIndex: number
+  onActive: (index: number) => void
+  onChoose: (to: string) => void
+}) {
+  return yieldLinks.map((link, index) => {
+    const highlighted = activeIndex === index
+    return (
+      <Box
+        key={link.to}
+        component="button"
+        role="menuitem"
+        onPointerEnter={() => onActive(index)}
+        onPointerLeave={() => onActive(-1)}
+        onClick={() => onChoose(link.to)}
+        sx={{
+          display: 'block',
+          width: '100%',
+          border: 'none',
+          cursor: 'pointer',
+          textAlign: 'left',
+          fontFamily: brand.gothamBold,
+          fontSize: 16,
+          fontWeight: 700,
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          color: brand.ink,
+          lineHeight: 1.35,
+          py: '8px',
+          px: '22px',
+          bgcolor: highlighted ? brand.blush : 'transparent',
+          '&:hover, &:focus-visible, &:active': { bgcolor: brand.blush, color: brand.ink },
+        }}
+      >
+        {link.label}
+      </Box>
+    )
+  })
+}
+
 export function SiteHeader({ tall = false }: { tall?: boolean }) {
   const location = useLocation()
   const [yieldsOpen, setYieldsOpen] = useState(() => yieldsMenuRequested(location.state))
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(-1)
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (!yieldsOpen) setActiveIndex(-1)
+  }, [yieldsOpen])
+
+  const chooseYield = (to: string) => {
+    setYieldsOpen(false)
+    navigate(to)
+  }
+
+  const menuItems = (
+    <YieldsMenuItems activeIndex={activeIndex} onActive={setActiveIndex} onChoose={chooseYield} />
+  )
 
   return (
     <Box
@@ -57,33 +115,37 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
       sx={{
         position: 'relative',
         zIndex: 30,
-        height: tall ? 240 : draft.pageHeader,
+        height: tall ? draft.homeHeader : 'var(--begur-header, 168px)',
         bgcolor: brand.cream,
-        pl: '200px',
-        pr: '48px',
+        pl: 3,
+        pr: 4,
         display: 'flex',
         alignItems: 'center',
         pb: 0,
         boxSizing: 'border-box',
       }}
     >
-      <Stack direction="row" sx={{ alignItems: 'center', width: '100%', gap: 4 }}>
-        <RouterLink to="/" aria-label="Begur Coffee LLP home" style={{ lineHeight: 0, textDecoration: 'none' }}>
-          <Logo />
+      <Stack direction="row" sx={{ alignItems: 'center', width: '100%', gap: 3 }}>
+        <RouterLink to="/" aria-label="Begur Coffee LLP home" style={{ lineHeight: 0, textDecoration: 'none', flexShrink: 0 }}>
+          <Logo height={tall ? 148 : 120} lockToScreen={!tall} />
         </RouterLink>
         <Stack
           component="nav"
           aria-label="Primary"
           direction="row"
-          sx={{ display: { xs: 'none', lg: 'flex' }, flex: 1, justifyContent: 'space-evenly', alignItems: 'center' }}
+          sx={{ display: 'flex', flex: 1, flexWrap: 'nowrap', justifyContent: 'space-evenly', alignItems: 'center' }}
         >
           {navLinks.map((link) => (
             <NavLink key={link.to} label={link.label} lines={link.lines} to={link.to} />
           ))}
           <Box
             sx={{ position: 'relative' }}
-            onMouseEnter={() => setYieldsOpen(true)}
-            onMouseLeave={() => setYieldsOpen(false)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') setYieldsOpen(true)
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === 'mouse') setYieldsOpen(false)
+            }}
           >
             <Button
               id="yields-button"
@@ -91,8 +153,13 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
               aria-expanded={yieldsOpen}
               aria-controls={yieldsOpen ? 'yields-menu' : undefined}
               onClick={() => {
-                setYieldsOpen(true)
-                navigate('/yields', { state: { yieldsMenu: true } })
+                const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                if (canHover) {
+                  setYieldsOpen(true)
+                  navigate('/yields', { state: { yieldsMenu: true } })
+                  return
+                }
+                setYieldsOpen((open) => !open)
               }}
               sx={{
                 ...linkSx,
@@ -102,10 +169,10 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
                 py: '8px',
                 border: 'none',
                 borderRadius: 0,
-                bgcolor: yieldsOpen ? brand.ink : 'transparent',
-                color: yieldsOpen ? brand.cream : brand.ink,
+                bgcolor: 'transparent',
+                color: brand.ink,
                 boxShadow: 'none',
-                '&:hover, &:focus': { bgcolor: brand.ink, color: brand.cream, border: 'none' },
+                '&:hover, &:focus': { bgcolor: 'transparent', color: brand.ink, border: 'none' },
               }}
             >
               Yields
@@ -123,77 +190,14 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
                 pt: '8px',
               }}
             >
-              <Box
-                sx={{
-                  position: 'relative',
-                  minWidth: 240,
-                  py: '8px',
-                  bgcolor: brand.white,
-                  boxShadow: '0 10px 28px rgba(29, 57, 47, 0.16)',
-                  '&::before': {
-                    content: '""',
-                    position: 'absolute',
-                    top: -6,
-                    left: 24,
-                    width: 12,
-                    height: 12,
-                    bgcolor: brand.white,
-                    transform: 'rotate(45deg)',
-                  },
-                }}
-              >
-                {yieldLinks.map((link) => (
-                  <Box
-                    key={link.to}
-                    component="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setYieldsOpen(false)
-                      navigate(link.to)
-                    }}
-                    sx={{
-                      display: 'block',
-                      width: '100%',
-                      border: 'none',
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                      fontFamily: 'Montserrat, sans-serif',
-                      fontSize: 15,
-                      fontWeight: 600,
-                      letterSpacing: '0.04em',
-                      color: brand.ink,
-                      lineHeight: 1.2,
-                      py: '12px',
-                      px: '18px',
-                      bgcolor: brand.white,
-                      '&:hover, &:focus': { bgcolor: brand.ink, color: brand.cream },
-                    }}
-                  >
-                    {link.label}
-                  </Box>
-                ))}
-              </Box>
+              <Box sx={{ minWidth: menuWidth, py: '18px', bgcolor: brand.blushTint }}>{menuItems}</Box>
             </Box>
           </Box>
           {trailingLinks.map((link) => (
             <NavLink key={link.to} label={link.label} lines={link.lines} to={link.to} />
           ))}
         </Stack>
-        <IconButton
-          aria-label="Open menu"
-          onClick={() => setMenuOpen(true)}
-          sx={{ display: { lg: 'none' }, ml: 'auto', color: brand.ink }}
-        >
-          <Menu />
-        </IconButton>
       </Stack>
-      <Drawer anchor="right" open={menuOpen} onClose={() => setMenuOpen(false)}>
-        <Stack component="nav" aria-label="Mobile" sx={{ p: 3, gap: 2, width: 280, bgcolor: brand.white, height: '100%' }}>
-          {[...navLinks, { label: 'Yields', lines: ['Yields'], to: '/yields' }, ...yieldLinks.map((link) => ({ ...link, lines: [link.label] })), ...trailingLinks].map((link) => (
-            <NavLink key={link.to} label={link.label} lines={link.lines} to={link.to} />
-          ))}
-        </Stack>
-      </Drawer>
     </Box>
   )
 }

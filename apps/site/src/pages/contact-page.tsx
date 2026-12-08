@@ -56,8 +56,8 @@ export function ContactPage() {
             return (
               <Stack
                 key={field.id}
-                direction={{ xs: 'column', sm: 'row' }}
-                sx={{ alignItems: { sm: field.multiline ? 'flex-start' : 'center' }, gap: 2 }}
+                direction="row"
+                sx={{ alignItems: field.multiline ? 'flex-start' : 'center', gap: 2 }}
               >
                 <label htmlFor={field.id} style={{ width: 180, paddingTop: field.multiline ? 8 : 0 }}>
                   <Typography component="span" sx={{ fontFamily: brand.sans, fontSize: 24, color: invalid ? brand.coral : brand.ink }}>

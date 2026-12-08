@@ -1,19 +1,166 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link as RouterLink } from 'react-router'
 import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
 import { brand, draft } from '@/brand.ts'
-import { photoBackground, photos } from '@/photos.ts'
-import { BannerLockup } from '@/shell/logo.tsx'
+import { photos } from '@/photos.ts'
 import { SiteFooter } from '@/shell/site-footer.tsx'
 import { SiteHeader } from '@/shell/site-header.tsx'
 
+const veil = brand.inkTint
+const logoPlate = { width: 495, height: 433 }
+const linePlate = { width: 1280, height: 224 }
+
+function fade(time: number, start: number, end: number) {
+  const t = Math.min(1, Math.max(0, (time - start) / (end - start)))
+  return t * t * (3 - 2 * t)
+}
+
+function mix(from: number, to: number, amount: number) {
+  return from + (to - from) * amount
+}
+
+function HeroFilm() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [time, setTime] = useState(0)
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motion.matches) {
+      setTime(90)
+      return
+    }
+    let frame = 0
+    const tick = () => {
+      const video = videoRef.current
+      if (video) setTime(video.currentTime)
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  const begur = fade(time, 0.45, 1.15)
+  const coffee = fade(time, 1.35, 2.05)
+  const logo = 1 - fade(time, 45, 45.9)
+  const widen = fade(time, 45.2, 46.5)
+  const line = fade(time, 46.25, 47.25)
+
+  return (
+    <Box sx={{ position: 'relative', height: '100%', overflow: 'hidden' }}>
+      <Box
+        ref={videoRef}
+        component="video"
+        src="/estate-hd.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-label="Begur estate"
+        sx={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          pointerEvents: 'none',
+        }}
+      >
+        <Box
+          sx={{
+            position: 'relative',
+            width: mix(logoPlate.width, linePlate.width, widen),
+            height: mix(logoPlate.height, linePlate.height, widen),
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            bgcolor: veil,
+            opacity: fade(time, 0.05, 0.45),
+          }}
+        >
+          <Box
+            role="img"
+            aria-label="Begur Coffee LLP"
+            sx={{
+              position: 'relative',
+              width: 460,
+              height: (460 * 942) / 1024,
+              opacity: logo,
+              display: logo < 0.04 ? 'none' : 'block',
+            }}
+          >
+            <Box component="img" alt="" src="/logo-off-white.png" sx={logoSlice('inset(18% 0 40% 0)', 1)} />
+            <Box component="img" alt="" src="/logo-off-white.png" sx={logoSlice('inset(60% 0 27% 0)', begur)} />
+            <Box component="img" alt="" src="/logo-off-white.png" sx={logoSlice('inset(73% 0 21% 0)', coffee)} />
+          </Box>
+          <Stack
+            sx={{
+              position: 'absolute',
+              width: linePlate.width,
+              px: '96px',
+              alignItems: 'center',
+              textAlign: 'center',
+              opacity: line,
+              visibility: line < 0.04 ? 'hidden' : 'visible',
+            }}
+          >
+            <Typography
+              component="h1"
+              className="begur-serif"
+              sx={{
+                m: 0,
+                fontFamily: brand.serif,
+                fontWeight: 400,
+                fontSize: draft.homeTitle,
+                lineHeight: 1.05,
+                color: brand.cream,
+              }}
+            >
+              Where Coffee grows in the wild.
+            </Typography>
+            <Typography
+              className="begur-serif"
+              sx={{
+                m: 0,
+                mt: '14px',
+                fontFamily: brand.serif,
+                fontWeight: 400,
+                fontSize: draft.homeSubtitle,
+                lineHeight: 1.15,
+                color: brand.cream,
+              }}
+            >
+              From the forests of Kodagu to the world.
+            </Typography>
+          </Stack>
+        </Box>
+      </Box>
+    </Box>
+  )
+}
+
+function logoSlice(clipPath: string, opacity: number) {
+  return {
+    position: 'absolute',
+    inset: 0,
+    width: '100%',
+    height: '100%',
+    objectFit: 'contain',
+    clipPath,
+    opacity,
+  } as const
+}
+
 const cards = [
-  { title: 'The Land', lines: ['The', 'Land'], to: '/the-land', image: photos.homeLand },
-  { title: 'The People', lines: ['The', 'People'], to: '/the-people', image: photos.homePeople },
-  { title: 'Green Coffee', lines: ['Green', 'Coffee'], to: '/green-coffee', image: photos.homeGreen },
-  { title: 'Yields', lines: ['Yields'], to: '/yields', image: photos.homeYields },
+  { title: 'The Land', lines: ['The', 'Land'], to: '/the-land', image: photos.homeLand, plate: false },
+  { title: 'The People', lines: ['The', 'People'], to: '/the-people', image: photos.homePeople, plate: false },
+  { title: 'Green Coffee', lines: ['Green', 'Coffee'], to: '/green-coffee', image: photos.homeGreen, plate: true },
+  { title: 'Yields', lines: ['Yields'], to: '/yields', image: photos.homeYields, plate: false },
 ] as const
 
 const manifesto = [
@@ -29,67 +176,18 @@ const manifesto = [
 
 export function HomePage() {
   return (
-    <Box sx={{ bgcolor: brand.white, color: brand.ink, fontFamily: brand.sans }}>
-      <Box
-        sx={{
-          height: draft.blossom,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundImage: photoBackground(photos.homeBlossom),
-          backgroundSize: 'cover',
-          backgroundPosition: 'center 40%',
-        }}
-      >
-        <Box
-          sx={{
-            width: 495,
-            height: 433,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            bgcolor: 'rgba(6, 22, 14, 0.62)',
-          }}
-        >
-          <BannerLockup width={495} />
-        </Box>
-      </Box>
-      <Box sx={{ height: 156, bgcolor: brand.white }} />
-      <SiteHeader tall />
-      <Box
-        component="main"
-        sx={{
-          height: draft.hero,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundImage: photoBackground(photos.homeForest),
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          px: 2,
-        }}
-      >
-        <Box sx={{ bgcolor: 'rgba(8, 28, 18, 0.9)', color: '#e7e2d6', px: '96px', py: '36px', textAlign: 'center' }}>
-          <Typography
-            component="h1"
-            className="begur-serif"
-            sx={{ fontFamily: brand.serif, fontSize: draft.homeTitle, fontWeight: 400, lineHeight: 1.05, color: '#e7e2d6' }}
-          >
-            Where Coffee grows in the wild.
-          </Typography>
-          <Typography
-            className="begur-serif"
-            sx={{ fontFamily: brand.serif, fontSize: draft.homeSubtitle, fontWeight: 400, lineHeight: 1.15, color: '#e7e2d6', mt: '6px' }}
-          >
-            From the forests of Kodagu to the world.
-          </Typography>
+    <Box sx={{ bgcolor: brand.cream, color: brand.ink, fontFamily: brand.sans }}>
+      <Box sx={{ height: 'var(--begur-screen, 1080px)', display: 'flex', flexDirection: 'column' }}>
+        <SiteHeader />
+        <Box component="main" sx={{ flex: 1, minHeight: 0 }}>
+          <HeroFilm />
         </Box>
       </Box>
       <Stack sx={{ pt: '116px', pb: '80px', gap: '72px', alignItems: 'center', bgcolor: brand.cream }}>
         <Typography
           component="h2"
           className="begur-manifesto"
-          sx={{ m: 0, fontFamily: brand.serif, color: '#a34545', fontSize: draft.section, fontWeight: 700, lineHeight: 1 }}
+          sx={{ m: 0, fontFamily: brand.serif, color: brand.coral, fontSize: draft.section, fontWeight: 700, lineHeight: 1 }}
         >
           Manifesto
         </Typography>
@@ -98,7 +196,7 @@ export function HomePage() {
             <Typography
               key={line}
               className="begur-manifesto-copy"
-              sx={{ m: 0, fontFamily: 'Montserrat, sans-serif', fontSize: draft.body, fontWeight: 400, lineHeight: '42px', color: brand.ink, textAlign: 'center' }}
+              sx={{ m: 0, fontFamily: brand.gotham, fontSize: draft.body, fontWeight: 400, lineHeight: '42px', color: brand.ink, textAlign: 'center' }}
             >
               {line}
             </Typography>
@@ -133,23 +231,36 @@ export function HomePage() {
               backgroundPosition: 'center',
             }}
           >
-            <Typography
-              className="begur-serif"
+            <Box
               sx={{
-                fontFamily: brand.serif,
-                fontSize: draft.cardTitle,
-                fontWeight: 400,
-                lineHeight: 0.95,
-                textAlign: 'center',
-                color: brand.cream,
+                width: card.plate ? 620 : 'auto',
+                minHeight: card.plate ? 280 : 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                bgcolor: card.plate ? veil : 'transparent',
+                px: card.plate ? '40px' : 0,
+                py: card.plate ? '28px' : 0,
               }}
             >
-              {card.lines.map((line) => (
-                <span key={line} style={{ display: 'block' }}>
-                  {line}
-                </span>
-              ))}
-            </Typography>
+              <Typography
+                className="begur-serif"
+                sx={{
+                  fontFamily: brand.serif,
+                  fontSize: draft.cardTitle,
+                  fontWeight: 400,
+                  lineHeight: 0.95,
+                  textAlign: 'center',
+                  color: brand.cream,
+                }}
+              >
+                {card.lines.map((line) => (
+                  <span key={line} style={{ display: 'block' }}>
+                    {line}
+                  </span>
+                ))}
+              </Typography>
+            </Box>
           </RouterLink>
         ))}
       </Box>

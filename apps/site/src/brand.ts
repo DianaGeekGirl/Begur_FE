@@ -1,18 +1,27 @@
 export const brand = {
   cream: '#f2efe6',
   ink: '#1d392f',
-  olive: '#5e691d',
   coral: '#cc494e',
+  blush: '#f27067',
+  /** Footer band, darker than the cream page. */
   footer: '#d7d4c7',
-  menu: '#f6d2cc',
-  white: '#ffffff',
-  serif: '"Philosopher", "Palatino Linotype", Palatino, serif',
-  sans: '"Avenir Next", Avenir, "Century Gothic", sans-serif',
+  /** #1d392f at 50% opacity. */
+  inkTint: 'rgba(29, 57, 47, 0.5)',
+  /** #f27067 at 50% opacity. */
+  blushTint: 'rgba(242, 112, 103, 0.5)',
+  serif: 'Philosopher, serif',
+  sans: '"Avenir Next", sans-serif',
+  gotham: '"Gotham Book", sans-serif',
+  gothamMedium: '"Gotham Medium", sans-serif',
+  gothamBold: '"Gotham Bold", sans-serif',
+  italic: 'Baskerville, serif',
 } as const
 
 /** Sizes are the draft’s 1920-wide page, in px. The page scales to the window. */
 export const draft = {
   width: 1920,
+  /** Header band. Short enough that the band plus the opening picture fill one screen. */
+  header: 168,
   homeHeader: 453,
   pageHeader: 289,
   blossom: 627,
@@ -33,6 +42,9 @@ export const draft = {
   cardGapX: 116,
   cardGapY: 102,
 } as const
+
+/** Opening picture height so the header band and the picture together fill one screen. */
+export const openingHeight = 'calc(var(--begur-screen, 1080px) - var(--begur-header, 168px))'
 
 export const navLinks = [
   { label: 'Our Story', lines: ['Our', 'Story'], to: '/our-story' },

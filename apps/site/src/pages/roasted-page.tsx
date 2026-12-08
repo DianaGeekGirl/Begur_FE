@@ -2,7 +2,7 @@ import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
-import { brand, draft } from '@/brand.ts'
+import { brand, draft, openingHeight } from '@/brand.ts'
 import { photoBackground, photos } from '@/photos.ts'
 import { BodyCopy, SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
 
@@ -17,7 +17,7 @@ function RoastedIntro() {
     <Box
       sx={{
         position: 'relative',
-        height: draft.hero,
+        height: openingHeight,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -42,7 +42,7 @@ function RoastedIntro() {
       </Typography>
       <Box sx={{ position: 'absolute', left: '48px', top: '50%', transform: 'translateY(-50%)', maxWidth: 460 }}>
         {imageNotes.map((line) => (
-          <Typography key={line} sx={{ fontFamily: brand.sans, fontSize: 16, lineHeight: 1.45, color: brand.white }}>
+          <Typography key={line} sx={{ fontFamily: brand.sans, fontSize: 16, lineHeight: 1.45, color: brand.cream }}>
             {line}
           </Typography>
         ))}

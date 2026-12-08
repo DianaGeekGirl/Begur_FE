@@ -1,16 +1,10 @@
+import { useEffect, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
-import { brand, draft } from '@/brand.ts'
-import { photoBackground, photos } from '@/photos.ts'
-import { PhotoBand, SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
-
-const flowerNotes = [
-  'Large cinematic landscape estates / sacred groves.',
-  'Pictures from begur wildness insta. To use real videos of the spaces with sound on of',
-  'birds crickets water etc. not ai generated',
-]
+import { brand, draft, openingHeight } from '@/brand.ts'
+import { SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
 
 const region = [
   ['A Living Forest. A Living Tradition.', "Kodagu is one of the world's richest biodiversity hotspots."],
@@ -26,43 +20,99 @@ const region = [
   ],
 ]
 
-function LandIntro() {
+function SoundIcon({ on }: { on: boolean }) {
   return (
-    <Box
-      sx={{
-        position: 'relative',
-        height: draft.hero,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundImage: photoBackground(photos.landHero),
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-    >
-      <Typography
-        component="h1"
-        className="begur-serif"
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path d="M5 14h5l8-6v20l-8-6H5V14Z" fill={brand.cream} />
+      {on ? (
+        <path d="M22 12c2.2 2.2 2.2 9.8 0 12M26 8.5c4 4 4 15 0 19" stroke={brand.cream} strokeWidth="2" strokeLinecap="round" />
+      ) : (
+        <path d="M22 13l9 10M31 13l-9 10" stroke={brand.cream} strokeWidth="2" strokeLinecap="round" />
+      )}
+    </svg>
+  )
+}
+
+function LandIntro() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [sound, setSound] = useState(true)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = !sound
+    const start = video.play()
+    if (!start) return
+    start.catch(() => {
+      video.muted = true
+      setSound(false)
+      video.play()
+    })
+  }, [sound])
+
+  return (
+    <Box sx={{ position: 'relative', height: openingHeight, overflow: 'hidden', bgcolor: brand.ink }}>
+      <Box
+        ref={videoRef}
+        component="video"
+        src="/the-land.mp4"
+        autoPlay
+        loop
+        playsInline
+        aria-label="The Land"
+        sx={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+      />
+      <Box
         sx={{
-          fontFamily: brand.serif,
-          color: brand.cream,
-          fontSize: draft.heroTitle,
-          fontWeight: 400,
-          lineHeight: 1,
-          textAlign: 'center',
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          pointerEvents: 'none',
         }}
       >
-        The Land
-      </Typography>
-      <Box sx={{ position: 'absolute', left: '48px', bottom: '36px', maxWidth: 980 }}>
-        {flowerNotes.map((line) => (
+        <Box sx={{ bgcolor: brand.inkTint, px: '80px', py: '36px' }}>
           <Typography
-            key={line}
-            sx={{ fontFamily: brand.sans, fontSize: 18, lineHeight: 1.45, color: brand.white }}
+            component="h1"
+            className="begur-serif"
+            sx={{
+              m: 0,
+              fontFamily: brand.serif,
+              color: brand.cream,
+              fontSize: draft.heroTitle,
+              fontWeight: 400,
+              lineHeight: 1,
+              textAlign: 'center',
+            }}
           >
-            {line}
+            The Land
           </Typography>
-        ))}
+        </Box>
+      </Box>
+      <Box
+        component="button"
+        type="button"
+        aria-label={sound ? 'Turn sound off' : 'Turn sound on'}
+        aria-pressed={sound}
+        onClick={() => setSound((on) => !on)}
+        sx={{
+          position: 'absolute',
+          right: '28px',
+          bottom: '28px',
+          width: 44,
+          height: 44,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          border: 'none',
+          p: 0,
+          bgcolor: 'transparent',
+          cursor: 'pointer',
+          filter: 'drop-shadow(0 1px 2px rgba(29, 57, 47, 0.55))',
+        }}
+      >
+        <SoundIcon on={sound} />
       </Box>
     </Box>
   )
@@ -80,7 +130,7 @@ function Region() {
               className="begur-section-copy"
               sx={{
                 display: 'block',
-                fontFamily: 'Montserrat, sans-serif',
+                fontFamily: brand.gotham,
                 fontSize: draft.body,
                 fontWeight: 400,
                 lineHeight: '38px',
@@ -101,11 +151,6 @@ export function LandPage() {
     <SiteFrame>
       <LandIntro />
       <Region />
-      <PhotoBand image={photos.landFalls} label="The Land" note="need to get irruppu picture here" />
-      <Box sx={{ height: 38 }} />
-      <PhotoBand image={photos.landGathering} label="The Land" />
-      <Box sx={{ height: 38 }} />
-      <PhotoBand image={photos.landPath} label="The Land" />
     </SiteFrame>
   )
 }

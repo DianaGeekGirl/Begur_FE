@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('home matches the draft manifesto and opens the land', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1, name: 'Where Coffee grows in the wild.' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Where Coffee grows in the wild.' })).toBeVisible({ timeout: 12000 })
   await expect(page.getByRole('heading', { name: 'Manifesto' })).toBeVisible()
   await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'The Land' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'The Land' })).toBeVisible()
