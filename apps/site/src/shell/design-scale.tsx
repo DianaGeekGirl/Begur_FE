@@ -11,8 +11,7 @@ function viewportWidth() {
 
 /**
  * Keeps the 1920px draft at the same proportions in any window width.
- * At 1200px and wider the frame uses CSS zoom and the header stays a fixed
- * size. Narrower windows, including iPhone, use transform scale: iOS Safari
+ * At 1200px and wider the frame uses CSS zoom. Narrower windows, including iPhone, use transform scale: iOS Safari
  * does not scale font-size inside a zoomed wide frame, so the menu labels
  * would draw at desktop size and land on top of each other.
  */
@@ -31,14 +30,14 @@ export function DesignScale({ children }: { children: ReactNode }) {
       const width = viewportWidth()
       const zoom = width / draft.width || 1
       const isNarrow = width < 1200
-      // Wide windows keep the header at a fixed size. Narrow windows scale the whole desktop design.
       const ui = isNarrow ? 1 : zoom
       setScale(zoom)
       setNarrow(isNarrow)
       document.documentElement.style.setProperty('--begur-zoom', String(zoom))
       document.documentElement.style.setProperty('--begur-ui', String(ui))
       document.documentElement.style.setProperty('--begur-screen', `${window.innerHeight / zoom}px`)
-      document.documentElement.style.setProperty('--begur-header', `${draft.header / ui}px`)
+      // Design px, so the 72 ppi bar scales with the page and keeps the file's shape.
+      document.documentElement.style.setProperty('--begur-header', `${draft.header}px`)
     }
     measure()
     window.addEventListener('resize', measure)

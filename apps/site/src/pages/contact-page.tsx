@@ -1,39 +1,58 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Alert from '@mui/material/Alert'
+import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
+import MenuItem from '@mui/material/MenuItem'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import Instagram from '@mui/icons-material/Instagram'
-import LinkedIn from '@mui/icons-material/LinkedIn'
 
-import { brand } from '@/brand.ts'
+import { brand, openingHeight } from '@/brand.ts'
 import { photos } from '@/photos.ts'
 import {
   contactFieldErrors,
   contactFieldInvalid,
   contactFields,
+  countryCodes,
+  defaultCountryCode,
   emptyContactValues,
   sanitizeContactField,
   type ContactFieldId,
 } from '@/pages/contact-form.ts'
-import { BodyCopy, Hero, SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
+import { Hero, SiteFrame } from '@/shell/site-frame.tsx'
+
+/** Placeholder profiles. Replace when the real pages are ready. */
+const instagramUrl = 'https://www.instagram.com'
+const linkedinUrl = 'https://www.linkedin.com'
 
 export function ContactPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   const [sent, setSent] = useState(false)
   const [values, setValues] = useState(emptyContactValues)
+  const [countryCode, setCountryCode] = useState(defaultCountryCode)
   const [errors, setErrors] = useState<Partial<Record<ContactFieldId, boolean>>>({})
 
   return (
     <SiteFrame>
-      <Hero title="Partner With Us" image={photos.contact} />
-      <Stack component="section" sx={{ px: '160px', pt: '96px', pb: '88px', gap: '28px', alignItems: 'center' }}>
-        <SectionTitle>Who We Serve</SectionTitle>
-        <BodyCopy size={24}>
-          Whether you’re an importer, specialty roaster, hospitality brand, conscious customer or a retailer, Begur offers transparent sourcing, exceptional quality and meaningful impact.
-        </BodyCopy>
-        <Typography sx={{ color: brand.coral, fontFamily: brand.sans, fontWeight: 600, fontSize: 24, mt: '12px' }}>
+      <Hero title="Partner With Us" image={photos.contact} plate height={`calc(${openingHeight} - 220px)`} />
+      <Stack component="section" sx={{ px: '160px', pt: '152px', pb: '88px', alignItems: 'center' }}>
+        <Typography component="h2" className="begur-serve-title" sx={{ fontSize: 48, lineHeight: '48px', color: brand.coral, textAlign: 'center' }}>
+          Who We Serve
+        </Typography>
+        <Typography className="begur-visit" sx={{ fontSize: 24, lineHeight: '38px', color: brand.ink, textAlign: 'center', mt: '63px' }}>
+          Whether you’re an importer, specialty roaster, hospitality brand, conscious customer
+        </Typography>
+        <Typography className="begur-visit" sx={{ fontSize: 24, lineHeight: '38px', color: brand.ink, textAlign: 'center' }}>
+          or a retailer, Begur offers transparent sourcing, exceptional quality and meaningful impact.
+        </Typography>
+        <Typography
+          className="begur-visit-medium"
+          sx={{ width: '100%', maxWidth: 720, fontSize: 24, lineHeight: '38px', color: brand.coral, textAlign: 'left', mt: '57px' }}
+        >
           Start a Conversation / request samples
         </Typography>
         {sent ? (
@@ -49,7 +68,7 @@ export function ContactPage() {
             if (Object.values(next).some(Boolean)) return
             setSent(true)
           }}
-          style={{ width: '100%', maxWidth: 720, display: 'grid', gap: 16, marginTop: 8 }}
+          style={{ width: '100%', maxWidth: 720, display: 'grid', gap: 16, marginTop: 40 }}
         >
           {contactFields.map((field) => {
             const invalid = Boolean(errors[field.id])
@@ -59,43 +78,107 @@ export function ContactPage() {
                 direction="row"
                 sx={{ alignItems: field.multiline ? 'flex-start' : 'center', gap: 2 }}
               >
-                <label htmlFor={field.id} style={{ width: 180, paddingTop: field.multiline ? 8 : 0 }}>
+                <label htmlFor={field.id} style={{ width: 180, flex: '0 0 180px', paddingTop: field.multiline ? 8 : 0 }}>
                   <Typography component="span" sx={{ fontFamily: brand.sans, fontSize: 24, color: invalid ? brand.coral : brand.ink }}>
                     {field.label}
                   </Typography>
                 </label>
-                <TextField
-                  id={field.id}
-                  name={field.id}
-                  type={field.type ?? 'text'}
-                  inputMode={field.id === 'mobile' ? 'numeric' : undefined}
-                  autoComplete={field.id === 'email' ? 'email' : field.id === 'full-name' ? 'name' : field.id === 'mobile' ? 'tel' : undefined}
-                  required
-                  fullWidth
-                  hiddenLabel
-                  label={field.label}
-                  placeholder={`${field.label} *`}
-                  value={values[field.id]}
-                  multiline={field.multiline}
-                  minRows={field.multiline ? 4 : undefined}
-                  error={invalid}
-                  onFocus={() => {
-                    if (contactFieldInvalid(field.id, values[field.id])) setErrors((current) => ({ ...current, [field.id]: true }))
-                  }}
-                  onBlur={() => {
-                    setErrors((current) => ({ ...current, [field.id]: contactFieldInvalid(field.id, values[field.id]) }))
-                  }}
-                  onChange={(event) => {
-                    const value = sanitizeContactField(field.id, event.target.value)
-                    setValues((current) => ({ ...current, [field.id]: value }))
-                    if (!contactFieldInvalid(field.id, value)) setErrors((current) => ({ ...current, [field.id]: false }))
-                  }}
-                  sx={{
-                    '& .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline, & .MuiOutlinedInput-root.Mui-error.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                      borderColor: `${brand.coral} !important`,
-                    },
-                  }}
-                />
+                {field.id === 'mobile' ? (
+                  <Stack direction="row" sx={{ flex: 1, gap: 1, alignItems: 'center' }}>
+                    <TextField
+                      select
+                      id="country-code"
+                      name="country-code"
+                      required
+                      hiddenLabel
+                      label="Country code"
+                      value={countryCode}
+                      onChange={(event) => setCountryCode(event.target.value)}
+                      slotProps={{
+                        select: { renderValue: (selected) => selected as string },
+                      }}
+                      sx={{
+                        width: 112,
+                        flexShrink: 0,
+                        '& .MuiInputLabel-root': {
+                          position: 'absolute',
+                          width: 1,
+                          height: 1,
+                          overflow: 'hidden',
+                          clip: 'rect(0 0 0 0)',
+                        },
+                      }}
+                    >
+                      {countryCodes.map((country) => (
+                        <MenuItem key={country.code} value={country.code}>
+                          {country.name} {country.code}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                    <TextField
+                      id={field.id}
+                      name={field.id}
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      required
+                      fullWidth
+                      hiddenLabel
+                      label={field.label}
+                      placeholder="Mobile No. *"
+                      slotProps={{ htmlInput: { maxLength: 10, pattern: '[0-9]{10}' } }}
+                      value={values.mobile}
+                      error={invalid}
+                      onFocus={() => {
+                        if (contactFieldInvalid('mobile', values.mobile)) setErrors((current) => ({ ...current, mobile: true }))
+                      }}
+                      onBlur={() => {
+                        setErrors((current) => ({ ...current, mobile: contactFieldInvalid('mobile', values.mobile) }))
+                      }}
+                      onChange={(event) => {
+                        const value = sanitizeContactField('mobile', event.target.value)
+                        setValues((current) => ({ ...current, mobile: value }))
+                        if (!contactFieldInvalid('mobile', value)) setErrors((current) => ({ ...current, mobile: false }))
+                      }}
+                      sx={{
+                        '& .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline, & .MuiOutlinedInput-root.Mui-error.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                          borderColor: `${brand.coral} !important`,
+                        },
+                      }}
+                    />
+                  </Stack>
+                ) : (
+                  <TextField
+                    id={field.id}
+                    name={field.id}
+                    type={field.type ?? 'text'}
+                    autoComplete={field.id === 'email' ? 'email' : field.id === 'full-name' ? 'name' : undefined}
+                    required
+                    fullWidth
+                    hiddenLabel
+                    label={field.label}
+                    placeholder={`${field.label} *`}
+                    value={values[field.id]}
+                    multiline={field.multiline}
+                    minRows={field.multiline ? 4 : undefined}
+                    error={invalid}
+                    onFocus={() => {
+                      if (contactFieldInvalid(field.id, values[field.id])) setErrors((current) => ({ ...current, [field.id]: true }))
+                    }}
+                    onBlur={() => {
+                      setErrors((current) => ({ ...current, [field.id]: contactFieldInvalid(field.id, values[field.id]) }))
+                    }}
+                    onChange={(event) => {
+                      const value = sanitizeContactField(field.id, event.target.value)
+                      setValues((current) => ({ ...current, [field.id]: value }))
+                      if (!contactFieldInvalid(field.id, value)) setErrors((current) => ({ ...current, [field.id]: false }))
+                    }}
+                    sx={{
+                      '& .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline, & .MuiOutlinedInput-root.Mui-error.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                        borderColor: `${brand.coral} !important`,
+                      },
+                    }}
+                  />
+                )}
               </Stack>
             )
           })}
@@ -103,20 +186,49 @@ export function ContactPage() {
             Send
           </Button>
         </form>
-        <Typography sx={{ color: brand.coral, fontFamily: brand.sans, fontWeight: 600, fontSize: 24, mt: '28px' }}>Better yet, see us in person!</Typography>
-        <BodyCopy>Visit us 9:30am to 5:30pm, Monday - Saturday. Closed on Sundays and major holidays.</BodyCopy>
-        <BodyCopy>
-          Address: Begur Coffee LLP, Chenivada, Begur, Ponnampet 571216, South Kodagu Karnataka, India
-        </BodyCopy>
-        <BodyCopy>T: +918861023487    W: +918762348754    E: begurcoffeenquiry@begur.com</BodyCopy>
-        <Stack direction="row" sx={{ gap: 2, alignItems: 'center' }}>
-          <Typography>Follow us</Typography>
-          <Link href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer" color="inherit">
-            <Instagram />
-          </Link>
-          <Link href="https://www.linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" color="inherit">
-            <LinkedIn />
-          </Link>
+        <Stack sx={{ alignItems: 'center', textAlign: 'center', mt: '48px' }}>
+          <Typography className="begur-visit-strong" sx={{ fontSize: 24, lineHeight: '38px', color: brand.coral }}>
+            Better yet, see us in person!
+          </Typography>
+          <Typography className="begur-visit" sx={{ fontSize: 24, lineHeight: '38px', color: brand.ink }}>
+            Visit us 9:30am to 5:30pm, Monday - Saturday
+          </Typography>
+          <Typography className="begur-visit" sx={{ fontSize: 24, lineHeight: '38px', color: brand.ink }}>
+            Closed on Sundays and major holidays.
+          </Typography>
+          <Typography className="begur-visit" sx={{ fontSize: 24, lineHeight: '38px', color: brand.ink, mt: '35px' }}>
+            <Box component="span" className="begur-visit-strong" sx={{ color: brand.coral }}>
+              Address:
+            </Box>{' '}
+            Begur Coffee LLP, Chenivada, Begur, Ponnampet 571216,
+          </Typography>
+          <Typography className="begur-visit" sx={{ fontSize: 24, lineHeight: '38px', color: brand.ink }}>
+            South Kodagu Karnataka, India
+          </Typography>
+          <Typography className="begur-visit" sx={{ fontSize: 24, lineHeight: '38px', color: brand.ink, mt: '35px' }}>
+            <Box component="span" className="begur-visit-strong" sx={{ color: brand.coral }}>
+              T:
+            </Box>{' '}
+            +918861023487
+            <Box component="span" className="begur-visit-strong" sx={{ color: brand.coral, ml: '40px' }}>
+              W:
+            </Box>{' '}
+            +918762348754
+            <Box component="span" className="begur-visit-strong" sx={{ color: brand.coral, ml: '40px' }}>
+              E:
+            </Box>{' '}
+            begurcoffeenquiry@begur.com
+          </Typography>
+          <Typography className="begur-visit" sx={{ fontSize: 24, lineHeight: '38px', color: brand.ink, mt: '38px' }}>
+            Follow us :{' '}
+            <Link className="begur-visit" href={instagramUrl} target="_blank" rel="noopener noreferrer" underline="none" sx={{ color: 'inherit' }}>
+              insta
+            </Link>
+            {' | '}
+            <Link className="begur-visit" href={linkedinUrl} target="_blank" rel="noopener noreferrer" underline="none" sx={{ color: 'inherit' }}>
+              linkedin
+            </Link>
+          </Typography>
         </Stack>
       </Stack>
     </SiteFrame>

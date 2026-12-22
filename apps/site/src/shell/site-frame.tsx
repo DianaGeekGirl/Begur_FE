@@ -33,7 +33,14 @@ export function SiteFrame({ children, pinFooter = false }: { children: ReactNode
       }}
     >
       <SiteHeader />
-      <Box component="main" sx={{ flex: pinFooter ? 1 : undefined }}>
+      <Box
+        component="main"
+        sx={{
+          flex: pinFooter ? 1 : undefined,
+          display: pinFooter ? 'flex' : undefined,
+          flexDirection: pinFooter ? 'column' : undefined,
+        }}
+      >
         {children}
       </Box>
       <SiteFooter />
@@ -107,16 +114,23 @@ export function Hero({
   note,
   image,
   titleSize = draft.heroTitle,
+  plate = false,
+  plateSize = { width: 998, height: 236 },
+  height = openingHeight,
 }: {
   title: string
   note?: string
   image: string
   titleSize?: number
+  /** Translucent ink band behind the title, as on Partner With Us. */
+  plate?: boolean
+  plateSize?: { width: number; height: number }
+  height?: string
 }) {
   return (
     <Box
       sx={{
-        height: openingHeight,
+        height,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -127,13 +141,43 @@ export function Hero({
         boxSizing: 'border-box',
       }}
     >
-      <Box sx={{ textAlign: 'center', color: brand.cream, maxWidth: titleSize > 80 ? 1600 : 1500 }}>
+      <Box
+        sx={{
+          textAlign: 'center',
+          color: brand.cream,
+          maxWidth: plate ? undefined : titleSize > 80 ? 1600 : 1500,
+          ...(plate
+            ? {
+                position: 'relative',
+                width: plateSize.width,
+                height: plateSize.height,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }
+            : null),
+        }}
+      >
+        {plate ? (
+          <Box
+            aria-hidden
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              bgcolor: '#1d392f',
+              opacity: 0.4,
+              mixBlendMode: 'multiply',
+            }}
+          />
+        ) : null}
         <Typography
           component="h1"
           className="begur-serif"
           sx={{
             fontFamily: brand.serif,
             fontSize: titleSize,
+            position: 'relative',
+            zIndex: 1,
             fontWeight: 400,
             lineHeight: titleSize > 80 ? 0.95 : 1.2,
             color: brand.cream,

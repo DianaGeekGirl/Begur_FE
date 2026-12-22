@@ -53,8 +53,6 @@
 [data-begur] header #yields-button {
   font-family: "Gotham Bold", sans-serif !important;
   font-weight: 700 !important;
-  letter-spacing: 0.1em !important;
-  line-height: 1.1 !important;
 }
 
 [data-begur] h2.begur-manifesto,
@@ -75,9 +73,23 @@
 }
 
 [data-begur] .begur-story-heading,
-[data-begur] .begur-story-heading.MuiTypography-root {
+[data-begur] .begur-story-heading.MuiTypography-root,
+[data-begur] .begur-visit-strong,
+[data-begur] .begur-visit-strong.MuiTypography-root {
   font-family: "Gotham Bold", sans-serif !important;
   font-weight: 700 !important;
+}
+
+[data-begur] .begur-visit,
+[data-begur] .begur-visit.MuiTypography-root {
+  font-family: "Gotham Book", sans-serif !important;
+  font-weight: 400 !important;
+}
+
+[data-begur] .begur-visit-medium,
+[data-begur] .begur-visit-medium.MuiTypography-root {
+  font-family: "Gotham Medium", sans-serif !important;
+  font-weight: 500 !important;
 }
 
 [data-begur] .begur-pillar-label,
@@ -95,4 +107,12 @@
   font-family: Philosopher, serif !important;
   font-weight: 400;
   text-transform: none;
+}
+
+[data-begur] h1.begur-serve-title,
+[data-begur] h1.begur-serve-title.MuiTypography-root,
+[data-begur] h2.begur-serve-title,
+[data-begur] h2.begur-serve-title.MuiTypography-root {
+  font-family: Philosopher, serif !important;
+  font-weight: 700 !important;
 }

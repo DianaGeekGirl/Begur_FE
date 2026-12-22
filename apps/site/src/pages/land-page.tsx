@@ -51,7 +51,7 @@ function LandIntro() {
   }, [sound])
 
   return (
-    <Box sx={{ position: 'relative', height: openingHeight, overflow: 'hidden', bgcolor: brand.ink }}>
+    <Box sx={{ position: 'relative', height: `calc(${openingHeight} - 190px)`, overflow: 'hidden', bgcolor: brand.ink }}>
       <Box
         ref={videoRef}
         component="video"
@@ -147,6 +147,10 @@ function Region() {
 }
 
 export function LandPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <SiteFrame>
       <LandIntro />

@@ -1,62 +1,83 @@
+import { useEffect, useRef } from 'react'
 import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
-import { brand, draft, openingHeight } from '@/brand.ts'
-import { photoBackground, photos } from '@/photos.ts'
-import { PhotoBand, SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
+import { brand, openingHeight } from '@/brand.ts'
+import { SiteFrame } from '@/shell/site-frame.tsx'
 
-const shotNotes = [
-  'To Get the shot -Men in kuppaya standing shot.',
-  'eg:Baale kodupa time or any traditional dance etc.',
-  'Women in vastraas/ dance',
+/** Plate from the people page 72-03.png: #1d392f at 40%, multiplied over the picture. */
+const titlePlate = { width: 656, height: 236 } as const
+
+const paragraphs: ReadonlyArray<{ lines: readonly string[]; strong?: boolean }> = [
+  {
+    lines: ['Not every coffee farmer leaves behind a legacy.', 'Kodava families do.'],
+  },
+  {
+    lines: [
+      'For generations they have cultivated coffee with a philosophy that',
+      'modern agriculture is only now beginning to understand.',
+    ],
+  },
+  {
+    lines: [
+      'Healthy forests create healthy farms.',
+      'Healthy farms create healthy communities.',
+      'Healthy communities create extraordinary coffee.',
+    ],
+    strong: true,
+  },
+  {
+    lines: [
+      'Today, fourth and fifth generation farmers continue this quiet tradition.',
+      'Their greatest inheritance is not the land itself.',
+      'It is knowing how to care for the land & the wisdom to protect it.',
+    ],
+  },
 ]
 
-function PeopleIntro() {
+function PeopleHero() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    void video.play().catch(() => undefined)
+  }, [])
+
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: '25% 1fr', height: openingHeight }}>
+    <Box sx={{ position: 'relative', height: `calc(${openingHeight} - 200px)`, overflow: 'hidden' }}>
+      <Box
+        ref={videoRef}
+        component="video"
+        src="/people.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-label="The people of Begur"
+        sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+      />
       <Box
         sx={{
-          bgcolor: brand.ink,
-          display: 'flex',
-          alignItems: 'flex-end',
-          px: '32px',
-          pb: '40px',
-          boxSizing: 'border-box',
-        }}
-      >
-        <Stack sx={{ gap: '10px' }}>
-          {shotNotes.map((line) => (
-            <Typography
-              key={line}
-              sx={{ fontFamily: brand.sans, fontSize: 18, lineHeight: 1.35, color: brand.cream }}
-            >
-              {line}
-            </Typography>
-          ))}
-        </Stack>
-      </Box>
-      <Box
-        sx={{
+          position: 'absolute',
+          left: '50%',
+          top: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: titlePlate.width,
+          height: titlePlate.height,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundImage: photoBackground(photos.peopleHero),
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
         }}
       >
+        <Box aria-hidden sx={{ position: 'absolute', inset: 0, bgcolor: '#1d392f', opacity: 0.4, mixBlendMode: 'multiply' }} />
         <Typography
           component="h1"
-          className="begur-serif"
-          sx={{
-            fontFamily: brand.serif,
-            color: brand.cream,
-            fontSize: draft.heroTitle,
-            fontWeight: 400,
-            lineHeight: 1,
-            textAlign: 'center',
-          }}
+          className="begur-serve-title"
+          sx={{ position: 'relative', zIndex: 1, fontSize: 122, lineHeight: 1, color: brand.cream, textAlign: 'center' }}
         >
           The People
         </Typography>
@@ -65,42 +86,23 @@ function PeopleIntro() {
   )
 }
 
-const keepers = [
-  ['Not every coffee farmer leaves behind a legacy.', 'Kodava families do.'],
-  [
-    'For generations they have cultivated coffee with a philosophy that',
-    'modern agriculture is only now beginning to understand.',
-  ],
-  [
-    'Healthy forests create healthy farms.',
-    'Healthy farms create healthy communities.',
-    'Healthy communities create extraordinary coffee.',
-  ],
-  [
-    'Today, fourth and fifth generation farmers continue this quiet tradition.',
-    'Their greatest inheritance is not the land itself.',
-    'It is knowing how to care for the land & the wisdom to protect it.',
-  ],
-]
-
 function Keepers() {
   return (
-    <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '40px' }}>
-      <SectionTitle>The Keepers Of The Land</SectionTitle>
-      {keepers.map((lines) => (
-        <Box key={lines[0]} sx={{ textAlign: 'center' }}>
-          {lines.map((line) => (
+    <Stack sx={{ alignItems: 'center', pt: '131px', pb: '120px' }}>
+      <Typography
+        component="h2"
+        className="begur-serve-title"
+        sx={{ fontSize: 48, lineHeight: '48px', color: brand.coral, textAlign: 'center' }}
+      >
+        The Keepers Of The Land
+      </Typography>
+      {paragraphs.map((paragraph, index) => (
+        <Box key={paragraph.lines[0]} sx={{ textAlign: 'center', mt: index === 0 ? '45px' : '38px' }}>
+          {paragraph.lines.map((line) => (
             <Typography
               key={line}
-              className="begur-keepers-copy"
-              sx={{
-                display: 'block',
-                fontFamily: brand.gotham,
-                fontSize: draft.body,
-                fontWeight: 400,
-                lineHeight: '38px',
-                color: brand.ink,
-              }}
+              className={paragraph.strong ? 'begur-visit-medium' : 'begur-keepers-copy'}
+              sx={{ display: 'block', fontSize: 21, lineHeight: '38px', color: brand.ink }}
             >
               {line}
             </Typography>
@@ -112,54 +114,14 @@ function Keepers() {
 }
 
 export function PeoplePage() {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
-    <SiteFrame>
-      <PeopleIntro />
+    <SiteFrame pinFooter>
+      <PeopleHero />
       <Keepers />
-      <PhotoBand image={photos.peopleHall} label="The People" />
-      <Box sx={{ height: 38 }} />
-      <PhotoBand image={photos.peopleCourtyard} label="The People" />
-      <Box sx={{ height: 38 }} />
-      <Box
-        role="img"
-        aria-label="The People"
-        sx={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', height: draft.hero }}
-      >
-        <Box
-          sx={{
-            backgroundImage: photoBackground(photos.peopleTheyyamLeft),
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        <Box
-          sx={{
-            backgroundImage: photoBackground(photos.peopleTheyyamRight),
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        <Typography
-          className="begur-serif"
-          sx={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontFamily: brand.serif,
-            color: brand.cream,
-            fontSize: draft.heroTitle,
-            fontWeight: 400,
-            lineHeight: 1,
-            pointerEvents: 'none',
-          }}
-        >
-          The People
-        </Typography>
-      </Box>
-      <Box sx={{ height: 38 }} />
-      <PhotoBand image={photos.peopleDance} label="The People" />
     </SiteFrame>
   )
 }

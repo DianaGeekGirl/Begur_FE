@@ -7,6 +7,23 @@ import { defineConfig } from 'vite'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
+/** New URLs so a browser that cached the previous dev modules has to fetch these. */
+function bustDevModules() {
+  return {
+    name: 'bust-dev-modules',
+    apply: 'serve' as const,
+    transform(code: string, id: string) {
+      if (!id.includes(`${path.sep}src${path.sep}`) || id.includes('node_modules')) return
+      return code.replace(/from\s+['"]([^'"]+)['"]/g, (match, spec: string) => {
+        if (!spec.startsWith('.') && !spec.startsWith('@/')) return match
+        if (spec.includes('v=39')) return match
+        const join = spec.includes('?') ? '&' : '?'
+        return match.replace(spec, `${spec}${join}v=39`)
+      })
+    },
+  }
+}
+
 export default defineConfig({
   envDir: path.resolve(__dirname, '../..'),
   base: process.env.VITE_BASE_PATH ?? '/',
@@ -14,8 +31,11 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5180,
     strictPort: true,
+    headers: {
+      'Cache-Control': 'no-store',
+    },
   },
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
+  plugins: [react(), babel({ presets: [reactCompilerPreset()] }), bustDevModules()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

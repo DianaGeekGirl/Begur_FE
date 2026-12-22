@@ -138,19 +138,16 @@ function StoryIntro() {
       return
     }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const videoTimer = window.setTimeout(() => {
-      setVideoOn(true)
-      if (!video) return
-      video.currentTime = 0
-      video.muted = !soundRef.current
-      const start = video.play()
-      start?.catch(() => {
-        video.muted = true
-        setSound(false)
-        void video.play()
-      })
-    }, reduce ? 0 : 1000)
-    return () => window.clearTimeout(videoTimer)
+    if (reduce || !video) return
+    setVideoOn(true)
+    video.currentTime = 0
+    video.muted = !soundRef.current
+    const start = video.play()
+    start?.catch(() => {
+      video.muted = true
+      setSound(false)
+      void video.play()
+    })
   }, [index])
 
   useEffect(() => {
@@ -166,8 +163,15 @@ function StoryIntro() {
   }, [sound])
 
   return (
-    <Box sx={{ position: 'relative', height: openingHeight, overflow: 'hidden', bgcolor: brand.ink }}>
-      <Box sx={{ position: 'absolute', top: 0, bottom: 0, left: '6.5%', right: '6.5%', overflow: 'hidden' }}>
+    <Box
+      sx={{
+        position: 'relative',
+        height: `calc(${openingHeight} - 190px)`,
+        overflow: 'hidden',
+        bgcolor: brand.ink,
+      }}
+    >
+      <Box sx={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
         {storySlides.map((slide, slideIndex) => (
           <Box
             key={slide}
@@ -197,9 +201,6 @@ function StoryIntro() {
           position: 'absolute',
           inset: 0,
           zIndex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
           pointerEvents: 'none',
           opacity: index === 0 && videoOn ? 1 : 0,
           transition: 'opacity 0.8s ease',
@@ -214,11 +215,12 @@ function StoryIntro() {
           playsInline
           aria-label="Ripe coffee"
           sx={{
-            display: 'block',
-            width: 'auto',
-            height: 'min(850px, calc(100vh - 168px))',
-            maxWidth: '100%',
-            zoom: 'calc(1 / var(--begur-zoom, 1))',
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
             pointerEvents: 'auto',
           }}
         />
@@ -388,6 +390,10 @@ function StoryCopy() {
 }
 
 export function StoryPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <SiteFrame>
       <StoryIntro />

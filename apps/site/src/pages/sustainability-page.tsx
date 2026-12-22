@@ -1,16 +1,25 @@
+import { useEffect, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
 import { brand, draft, openingHeight } from '@/brand.ts'
-import { photoBackground, photos } from '@/photos.ts'
 import { SectionTitle, SiteFrame } from '@/shell/site-frame.tsx'
+
+/** Quote plate from sustainablity-02.png. */
+const quotePlate = {
+  width: 1206,
+  height: 250,
+} as const
 
 const quote = [
   '"We don\'t inherit forests from previous generations.',
   'We borrow them from the generations',
   'that will one day harvest beneath their shade."',
 ]
+
+/** Line art from sustainablity-03, 04 and 05, in that order. Each file is the full plate with one line in place. */
+const quoteLines = ['/photos/quote-line-1.png', '/photos/quote-line-2.png', '/photos/quote-line-3.png'] as const
 
 const intro = [
   'Long before sustainability became a global movement, it was simply the way coffee was grown in Kodagu.',
@@ -39,37 +48,86 @@ const points = [
   },
 ] as const
 
+const lineDelay = 900
+
 function QuoteBand() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [shown, setShown] = useState(0)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) return
+    void video.play()
+  }, [])
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setShown(quoteLines.length)
+      return
+    }
+    const timers = quoteLines.map((_, index) => window.setTimeout(() => setShown(index + 1), lineDelay * (index + 1)))
+    return () => timers.forEach(window.clearTimeout)
+  }, [])
+
   return (
     <Box
       sx={{
-        height: openingHeight,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundImage: photoBackground(photos.grove),
-        backgroundSize: 'cover',
-        backgroundPosition: 'center 30%',
-        px: '80px',
+        position: 'relative',
+        height: `calc(${openingHeight} - 190px)`,
+        overflow: 'hidden',
       }}
     >
-      <Box sx={{ bgcolor: brand.inkTint, px: '48px', py: '28px', maxWidth: 1480 }}>
-        {quote.map((line) => (
-          <Typography
-            key={line}
-            className="begur-serif"
+      <Box
+        ref={videoRef}
+        component="video"
+        src="/sustainability.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-label="Begur estate"
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'center',
+        }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          left: '50%',
+          top: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: quotePlate.width,
+          height: quotePlate.height,
+          bgcolor: 'rgba(29, 57, 47, 0.65)',
+        }}
+        role="img"
+        aria-label={quote.join(' ')}
+      >
+        {quoteLines.map((src, index) => (
+          <Box
+            key={src}
+            component="img"
+            src={src}
+            alt=""
             sx={{
-              display: 'block',
-              fontFamily: brand.serif,
-              color: brand.cream,
-              fontSize: 40,
-              fontWeight: 400,
-              lineHeight: 1.35,
-              textAlign: 'center',
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              maxWidth: 'none',
+              opacity: index < shown ? 1 : 0,
+              transition: 'opacity 0.6s ease',
             }}
-          >
-            {line}
-          </Typography>
+          />
         ))}
       </Box>
     </Box>
@@ -77,12 +135,16 @@ function QuoteBand() {
 }
 
 export function SustainabilityPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <SiteFrame>
       <QuoteBand />
-      <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px', gap: '48px' }}>
+      <Stack sx={{ bgcolor: brand.cream, alignItems: 'center', pt: '112px', pb: '120px' }}>
         <SectionTitle>Stewardship, Not Just Sustainability</SectionTitle>
-        <Box sx={{ textAlign: 'center', maxWidth: 1180 }}>
+        <Box sx={{ textAlign: 'center', mt: '56px' }}>
           {intro.map((line) => (
             <Typography
               key={line}
@@ -92,7 +154,7 @@ export function SustainabilityPage() {
                 fontFamily: brand.gotham,
                 fontSize: draft.body,
                 fontWeight: 400,
-                lineHeight: '34px',
+                lineHeight: '38px',
                 color: brand.ink,
               }}
             >
@@ -105,22 +167,23 @@ export function SustainabilityPage() {
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
             columnGap: '80px',
-            rowGap: '48px',
-            width: 1180,
+            rowGap: '38px',
+            width: 1472,
+            mt: '151px',
             textAlign: 'left',
           }}
         >
           {points.map((point) => (
-            <Stack key={point.title} sx={{ gap: '10px' }}>
+            <Stack key={point.title} sx={{ gap: 0 }}>
               <Typography
                 className="begur-story-heading"
-                sx={{ fontFamily: brand.gothamBold, fontWeight: 700, fontSize: 20, color: brand.ink }}
+                sx={{ fontFamily: brand.gothamBold, fontWeight: 700, fontSize: 21, lineHeight: '38px', color: brand.ink }}
               >
                 {point.title}
               </Typography>
               <Typography
                 className="begur-section-copy"
-                sx={{ fontFamily: brand.gotham, fontSize: 18, lineHeight: 1.55, color: brand.ink }}
+                sx={{ fontFamily: brand.gotham, fontSize: 21, lineHeight: '38px', color: brand.ink }}
               >
                 {point.copy}
               </Typography>

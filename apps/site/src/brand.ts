@@ -20,8 +20,11 @@ export const brand = {
 /** Sizes are the draft’s 1920-wide page, in px. The page scales to the window. */
 export const draft = {
   width: 1920,
-  /** Header band. Short enough that the band plus the opening picture fill one screen. */
-  header: 168,
+  /**
+   * Header band on the 1920-wide draft. The 72 ppi artwork is 1923 wide;
+   * the empty cream above and below the logo is cropped, leaving 168px.
+   */
+  header: (1920 * 168) / 1923,
   homeHeader: 453,
   pageHeader: 289,
   blossom: 627,
@@ -44,7 +47,7 @@ export const draft = {
 } as const
 
 /** Opening picture height so the header band and the picture together fill one screen. */
-export const openingHeight = 'calc(var(--begur-screen, 1080px) - var(--begur-header, 168px))'
+export const openingHeight = 'calc(var(--begur-screen, 1080px) - var(--begur-header, 167.66px))'
 
 export const navLinks = [
   { label: 'Our Story', lines: ['Our', 'Story'], to: '/our-story' },
@@ -60,6 +63,6 @@ export const yieldLinks = [
 ] as const
 
 export const trailingLinks = [
-  { label: 'Sustainability & Impact', lines: ['Sustainability', '& Impact'], to: '/sustainability' },
+  { label: 'Sustainability & CSR', lines: ['Sustainability', '& CSR'], to: '/sustainability' },
   { label: 'Contact', lines: ['Contact'], to: '/contact' },
 ] as const

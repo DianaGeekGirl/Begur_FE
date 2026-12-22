@@ -11,16 +11,17 @@ test('home matches the draft manifesto and opens the land', async ({ page }) => 
 
 test('yields menu opens roasted coffee, training, and lab services', async ({ page }) => {
   await page.goto('/yields')
-  await expect(page.getByRole('heading', { name: 'Farm. Knowledge. Future.' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Yields' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Coming Soon....' })).toBeVisible()
   await page.getByRole('button', { name: 'Yields' }).click()
   await page.getByRole('menuitem', { name: 'Roasted Coffee' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Roasted Coffee' })).toBeVisible()
   await page.getByRole('button', { name: 'Yields' }).click()
   await page.getByRole('menuitem', { name: 'Training' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Training at Yields' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Training' })).toBeVisible()
   await page.getByRole('button', { name: 'Yields' }).click()
   await page.getByRole('menuitem', { name: 'Lab Services' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Lab Services at Yields' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Lab services' })).toBeVisible()
 })
 
 test('contact form sends a sample request', async ({ page }) => {
