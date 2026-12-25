@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
@@ -36,16 +36,35 @@ const paragraphs: ReadonlyArray<{ lines: readonly string[]; strong?: boolean }> 
   },
 ]
 
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path d="M5 14h5l8-6v20l-8-6H5V14Z" fill={brand.cream} />
+      {on ? (
+        <path d="M22 12c2.2 2.2 2.2 9.8 0 12M26 8.5c4 4 4 15 0 19" stroke={brand.cream} strokeWidth="2" strokeLinecap="round" />
+      ) : (
+        <path d="M22 13l9 10M31 13l-9 10" stroke={brand.cream} strokeWidth="2" strokeLinecap="round" />
+      )}
+    </svg>
+  )
+}
+
 function PeopleHero() {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [sound, setSound] = useState(true)
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    video.muted = true
+    video.muted = !sound
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    void video.play().catch(() => undefined)
-  }, [])
+    const start = video.play()
+    start?.catch(() => {
+      video.muted = true
+      setSound(false)
+      void video.play()
+    })
+  }, [sound])
 
   return (
     <Box sx={{ position: 'relative', height: `calc(${openingHeight} - 200px)`, overflow: 'hidden' }}>
@@ -54,7 +73,6 @@ function PeopleHero() {
         component="video"
         src="/people.mp4"
         autoPlay
-        muted
         loop
         playsInline
         aria-label="The people of Begur"
@@ -81,6 +99,31 @@ function PeopleHero() {
         >
           The People
         </Typography>
+      </Box>
+      <Box
+        component="button"
+        type="button"
+        aria-label={sound ? 'Turn sound off' : 'Turn sound on'}
+        aria-pressed={sound}
+        onClick={() => setSound((on) => !on)}
+        sx={{
+          position: 'absolute',
+          right: '28px',
+          bottom: '28px',
+          zIndex: 2,
+          width: 44,
+          height: 44,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          border: 'none',
+          p: 0,
+          bgcolor: 'transparent',
+          cursor: 'pointer',
+          filter: 'drop-shadow(0 1px 2px rgba(29, 57, 47, 0.55))',
+        }}
+      >
+        <SoundIcon on={sound} />
       </Box>
     </Box>
   )

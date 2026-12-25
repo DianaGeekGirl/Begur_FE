@@ -179,7 +179,7 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
       textDecoration: 'none',
     }
     return (
-      <Box component="header" sx={{ position: 'relative', zIndex: 30, bgcolor: brand.cream, lineHeight: 0 }}>
+      <Box component="header" sx={{ position: 'relative', zIndex: 30, display: 'var(--begur-site-header, block)', bgcolor: brand.cream, lineHeight: 0 }}>
         <img src="/header-72.png?v=4" alt="" width={1923} height={168} style={{ width: '100%', height: 'auto', display: 'block' }} />
         <RouterLink
           to="/"
@@ -261,7 +261,7 @@ export function SiteHeader({ tall = false }: { tall?: boolean }) {
         zIndex: 30,
         height: draft.homeHeader,
         bgcolor: brand.cream,
-        display: 'flex',
+        display: 'var(--begur-site-header, flex)',
         alignItems: 'center',
         pb: 0,
         boxSizing: 'border-box',

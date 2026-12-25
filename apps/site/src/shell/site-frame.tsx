@@ -14,7 +14,8 @@ export function SiteFrame({ children, pinFooter = false }: { children: ReactNode
     if (!pinFooter) return
     const measure = () => {
       const scale = document.documentElement.clientWidth / draft.width
-      setMinHeight(window.innerHeight / scale)
+      const bar = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--begur-phone-bar')) || 0
+      setMinHeight((window.innerHeight - bar) / scale)
     }
     measure()
     window.addEventListener('resize', measure)

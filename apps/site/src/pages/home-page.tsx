@@ -157,10 +157,10 @@ function logoSlice(clipPath: string, opacity: number) {
 }
 
 const cards = [
-  { title: 'The Land', lines: ['The', 'Land'], to: '/the-land', image: photos.homeLand, plate: false },
-  { title: 'The People', lines: ['The', 'People'], to: '/the-people', image: photos.homePeople, plate: false },
-  { title: 'Green Coffee', lines: ['Green', 'Coffee'], to: '/green-coffee', image: photos.homeGreen, plate: true },
-  { title: 'Yields', lines: ['Yields'], to: '/yields', image: photos.homeYields, plate: false },
+  { title: 'The Land', lines: ['The', 'Land'], to: '/the-land', image: photos.homeLand, plate: true, multiply: false, plateWidth: 620 },
+  { title: 'The People', lines: ['The', 'People'], to: '/the-people', image: photos.homePeople, plate: true, multiply: false, plateWidth: 620 },
+  { title: 'Green Coffee', lines: ['Green', 'Coffee'], to: '/green-coffee', image: photos.homeGreen, plate: true, multiply: false, plateWidth: 620 },
+  { title: 'Yields', lines: ['Yields'], to: '/yields', image: photos.homeYields, plate: true, multiply: true, plateWidth: 553 },
 ] as const
 
 const manifesto = [
@@ -206,7 +206,7 @@ export function HomePage() {
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: `${draft.cardWidth}px ${draft.cardWidth}px`,
+          gridTemplateColumns: `repeat(var(--begur-card-cols, 2), calc(${draft.cardWidth}px * var(--begur-card-scale, 1)))`,
           columnGap: `${draft.cardGapX}px`,
           rowGap: `${draft.cardGapY}px`,
           justifyContent: 'center',
@@ -220,7 +220,8 @@ export function HomePage() {
             to={card.to}
             aria-label={card.title}
             style={{
-              height: draft.cardHeight,
+              width: `calc(${draft.cardWidth}px * var(--begur-card-scale, 1))`,
+              height: `calc(${draft.cardHeight}px * var(--begur-card-scale, 1))`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -233,21 +234,27 @@ export function HomePage() {
           >
             <Box
               sx={{
-                width: card.plate ? 620 : 'auto',
-                minHeight: card.plate ? 280 : 0,
+                position: 'relative',
+                width: card.plate ? `calc(${card.plateWidth}px * var(--begur-card-scale, 1))` : 'auto',
+                minHeight: `calc(${card.multiply ? 236 : card.plate ? 280 : 0}px * var(--begur-card-scale, 1))`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                bgcolor: card.plate ? veil : 'transparent',
-                px: card.plate ? '40px' : 0,
-                py: card.plate ? '28px' : 0,
+                bgcolor: card.plate && !card.multiply ? veil : 'transparent',
+                px: card.plate ? 'calc(40px * var(--begur-card-scale, 1))' : 0,
+                py: card.plate ? 'calc(28px * var(--begur-card-scale, 1))' : 0,
               }}
             >
+              {card.multiply ? (
+                <Box aria-hidden sx={{ position: 'absolute', inset: 0, bgcolor: '#1d392f', opacity: 0.4, mixBlendMode: 'multiply' }} />
+              ) : null}
               <Typography
                 className="begur-serif"
                 sx={{
+                  position: 'relative',
+                  zIndex: 1,
                   fontFamily: brand.serif,
-                  fontSize: draft.cardTitle,
+                  fontSize: `calc(${draft.cardTitle}px * var(--begur-card-scale, 1))`,
                   fontWeight: 400,
                   lineHeight: 0.95,
                   textAlign: 'center',

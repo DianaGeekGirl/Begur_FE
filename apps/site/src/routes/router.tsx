@@ -13,6 +13,7 @@ import { StoryPage } from '@/pages/story-page.tsx'
 import { SustainabilityPage } from '@/pages/sustainability-page.tsx'
 import { TrainingPage } from '@/pages/training-page.tsx'
 import { YieldsPage } from '@/pages/yields-page.tsx'
+import { DesignScale } from '@/shell/design-scale.tsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -26,7 +27,11 @@ function ScrollToTop() {
 
 export const router = createBrowserRouter([
   {
-    element: <ScrollToTop />,
+    element: (
+      <DesignScale>
+        <ScrollToTop />
+      </DesignScale>
+    ),
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/our-story', element: <StoryPage /> },

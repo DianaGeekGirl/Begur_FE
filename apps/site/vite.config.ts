@@ -16,9 +16,9 @@ function bustDevModules() {
       if (!id.includes(`${path.sep}src${path.sep}`) || id.includes('node_modules')) return
       return code.replace(/from\s+['"]([^'"]+)['"]/g, (match, spec: string) => {
         if (!spec.startsWith('.') && !spec.startsWith('@/')) return match
-        if (spec.includes('v=39')) return match
+        if (spec.includes('v=50')) return match
         const join = spec.includes('?') ? '&' : '?'
-        return match.replace(spec, `${spec}${join}v=39`)
+        return match.replace(spec, `${spec}${join}v=50`)
       })
     },
   }

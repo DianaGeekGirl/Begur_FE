@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -8,8 +8,7 @@ import MenuItem from '@mui/material/MenuItem'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
-import { brand, openingHeight } from '@/brand.ts'
-import { photos } from '@/photos.ts'
+import { brand, draft, openingHeight } from '@/brand.ts'
 import {
   contactFieldErrors,
   contactFieldInvalid,
@@ -20,7 +19,79 @@ import {
   sanitizeContactField,
   type ContactFieldId,
 } from '@/pages/contact-form.ts'
-import { Hero, SiteFrame } from '@/shell/site-frame.tsx'
+import { SiteFrame } from '@/shell/site-frame.tsx'
+
+const titlePlate = { width: 998, height: 236 } as const
+
+function PartnerHero() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    void video.play()
+  }, [])
+
+  return (
+    <Box sx={{ position: 'relative', height: `calc(${openingHeight} - 220px)`, overflow: 'hidden', bgcolor: brand.ink, containerType: 'size' }}>
+      <Box
+        ref={videoRef}
+        component="video"
+        src="/partner.mp4"
+        width={4096}
+        height={1962}
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-label="Begur mill"
+        sx={{
+          position: 'absolute',
+          // The file is 4096×1962 with a 740px black band on each side. Scale the picture to cover and clip those bands.
+          left: '50%',
+          top: '50%',
+          width: `max(${(4096 / 2616) * 100}cqw, ${(4096 / 1962) * 100}cqh)`,
+          height: 'auto',
+          maxWidth: 'none',
+          transform: 'translate(-50%, -50%)',
+        }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          left: '50%',
+          top: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: titlePlate.width,
+          height: titlePlate.height,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Box aria-hidden sx={{ position: 'absolute', inset: 0, bgcolor: '#1d392f', opacity: 0.4, mixBlendMode: 'multiply' }} />
+        <Typography
+          component="h1"
+          className="begur-serif"
+          sx={{
+            position: 'relative',
+            zIndex: 1,
+            fontFamily: brand.serif,
+            fontSize: draft.heroTitle,
+            fontWeight: 400,
+            lineHeight: 0.95,
+            color: brand.cream,
+            textAlign: 'center',
+          }}
+        >
+          Partner With Us
+        </Typography>
+      </Box>
+    </Box>
+  )
+}
 
 /** Placeholder profiles. Replace when the real pages are ready. */
 const instagramUrl = 'https://www.instagram.com'
@@ -38,7 +109,7 @@ export function ContactPage() {
 
   return (
     <SiteFrame>
-      <Hero title="Partner With Us" image={photos.contact} plate height={`calc(${openingHeight} - 220px)`} />
+      <PartnerHero />
       <Stack component="section" sx={{ px: '160px', pt: '152px', pb: '88px', alignItems: 'center' }}>
         <Typography component="h2" className="begur-serve-title" sx={{ fontSize: 48, lineHeight: '48px', color: brand.coral, textAlign: 'center' }}>
           Who We Serve
